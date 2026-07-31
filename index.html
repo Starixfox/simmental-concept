@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canadian Simmental Association — Website Redesign Concept</title>
+<meta name="description" content="Concept redesign for simmental.com: a modern, easy-to-manage home for the Canadian Simmental Association, with a site-scoped AI assistant. Unaffiliated concept by Midnight Space.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L18 10 L24 7 L21 13 L29 14 L22 18 L26 25 L18 21 L16 29 L14 21 L6 25 L10 18 L3 14 L11 13 L8 7 L14 10 Z' fill='%23650f13'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CANADIAN SIMMENTAL ASSOCIATION — CONCEPT REDESIGN
+   Palette from the CSA brand: maroon #650F13, navy #1C2753.
+   Source Serif 4 display / Hanken Grotesk body. WCAG 2.1 AA.
+   ============================================================ */
+:root{
+  --ink:#211a17; --ink-72:rgba(33,26,23,.76); --ink-56:rgba(33,26,23,.64);
+  --paper:#faf9f6; --mist:#f2ede6; --surface:#ffffff;
+  --maroon:#650f13; --maroon-deep:#4c0b0e; --red:#b72025;
+  --navy:#1c2753; --navy-ink:#f0f2f8; --navy-ink-70:rgba(240,242,248,.78);
+  --radius:999px; --container:1180px;
+  --ease:cubic-bezier(0.625,0.05,0,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Hanken Grotesk",-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--maroon);color:#fff}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.disp{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-0.015em;line-height:1.06}
+.t-hero{font-size:clamp(2.6rem,5.8vw,4.3rem);font-weight:700}
+.t-display{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.t-title{font-size:clamp(1.25rem,2.1vw,1.6rem);line-height:1.15}
+.t-lead{font-size:clamp(1.06rem,1.5vw,1.24rem);color:var(--ink-72);line-height:1.55}
+.t-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--maroon);font-family:"Hanken Grotesk",sans-serif}
+.t-source{font-size:.82rem;color:var(--ink-56);line-height:1.5}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:6px;transition:top .2s;text-decoration:none;font-weight:600}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:3px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.concept-note{background:var(--navy);color:var(--navy-ink-70);text-align:center;font-size:.8rem;padding:.45rem 1rem}
+.concept-note a{color:var(--navy-ink)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,.92);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(33,26,23,.1)}
+.nav-inner{display:flex;align-items:center;gap:1.6rem;height:72px;max-width:var(--container);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.brand img{display:block;height:44px;width:auto}
+.nav-links{display:flex;gap:1.4rem;list-style:none}
+.nav-links>li{display:flex;align-items:center}
+.nav-links a{color:var(--ink-72);text-decoration:none;font-size:.94rem;font-weight:600;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
+.nav-links>li>a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--maroon)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius);text-decoration:none;font-weight:700;border:none;cursor:pointer;font-family:"Hanken Grotesk",sans-serif;transition:transform .18s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--maroon);color:#fff;padding:.7rem 1.5rem;font-size:.94rem}
+.btn-primary:hover{background:var(--maroon-deep)}
+.btn-ghost{border:2px solid rgba(33,26,23,.28);color:var(--ink);padding:.62rem 1.4rem;font-size:.94rem;background:none}
+.btn-ghost:hover{border-color:var(--maroon);color:var(--maroon)}
+.btn-quiet{color:var(--maroon);background:none;padding:.5rem .2rem;font-size:.95rem}
+.btn-quiet::after{content:"→";margin-left:.15rem;transition:transform .3s var(--ease)}
+.btn-quiet:hover::after{transform:translateX(4px)}
+.btn-lg{padding:.95rem 2rem;font-size:1.02rem}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:.5rem}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s var(--ease)}
+
+/* ---------- layout ---------- */
+section{scroll-margin-top:88px}
+.pad{padding:6rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.8rem}
+.sec-head .t-lead{max-width:32em}
+.demo-note{display:inline-block;background:var(--mist);border-radius:8px;padding:.5rem .9rem;font-size:.8rem;color:var(--ink-56);margin-top:1.2rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+
+.navy-band{background:var(--navy);color:var(--navy-ink)}
+.navy-band .t-eyebrow{color:#aebadf}
+.navy-band h2,.navy-band h3{color:#fff}
+.navy-band p{color:var(--navy-ink-70)}
+.maroon-band{background:var(--maroon);color:#fff;text-align:center}
+.maroon-band h2{color:#fff;max-width:26ch;margin:0 auto}
+.maroon-band p{color:rgba(255,255,255,.9);max-width:36em;margin:1.2rem auto 0}
+.maroon-band .btn{background:#fff;color:var(--maroon);margin-top:2rem}
+.maroon-band .btn:hover{background:var(--mist)}
+
+/* ---------- photography ---------- */
+.figure{border-radius:14px;overflow:hidden;position:relative}
+.figure img{display:block;width:100%;height:auto}
+.fig-cap{font-size:.78rem;color:var(--ink-56);margin-top:.55rem}
+.fig-cap a{color:inherit}
+.band{position:relative;overflow:clip}
+.band>img{display:block;width:100%;height:clamp(340px,56vh,580px);object-fit:cover}
+.band-cap{position:absolute;left:0;right:0;bottom:0;padding:5rem 0 1.6rem;background:linear-gradient(to top,rgba(26,10,8,.78),rgba(26,10,8,0));color:#fff}
+.band-cap .disp{color:#fff}
+.band-cap .t-source{color:rgba(255,255,255,.78)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{background:var(--surface);border:1px solid rgba(33,26,23,.13);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:border-color .25s,transform .35s var(--ease)}
+.card:hover{border-color:var(--maroon);transform:translateY(-3px)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.card-body{padding:1.15rem 1.25rem 1.35rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card .k{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.card h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.22rem;line-height:1.16}
+.card p{font-size:.93rem;color:var(--ink-72)}
+.card .foot{margin-top:auto;font-size:.8rem;color:var(--ink-56)}
+.navy-band .card{background:rgba(255,255,255,.05);border-color:rgba(240,242,248,.2);color:var(--navy-ink)}
+.navy-band .card:hover{border-color:#aebadf}
+.navy-band .card h3{color:#fff}
+.navy-band .card p{color:var(--navy-ink-70)}
+.navy-band .card .foot{color:rgba(240,242,248,.55)}
+
+/* stat strip */
+.proof{border-top:1px solid rgba(33,26,23,.12);border-bottom:1px solid rgba(33,26,23,.12);background:var(--mist)}
+.proof-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:2.1rem 24px;max-width:var(--container);margin:0 auto}
+.proof b{font-family:"Source Serif 4",Georgia,serif;font-size:2rem;font-weight:700;display:block;line-height:1.05}
+.proof span{font-size:.88rem;color:var(--ink-56)}
+
+/* affiliate duo */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.duo .card{flex-direction:row;align-items:center;gap:0}
+.duo .card .logo-box{flex:0 0 150px;display:grid;place-items:center;padding:1.4rem;background:var(--paper);align-self:stretch}
+.duo .card .logo-box img{max-width:110px;height:auto;aspect-ratio:auto}
+.duo .card .card-body{padding:1.4rem 1.5rem}
+
+/* video teaser */
+.vidgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.vid{position:relative;border-radius:14px;overflow:hidden;display:block;text-decoration:none;color:#fff;background:var(--ink)}
+.vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.85;transition:opacity .3s}
+.vid:hover img{opacity:1}
+.vid .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(101,15,19,.92);display:grid;place-items:center}
+.vid .play::after{content:"";display:block;width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.vid figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .8rem;font-size:.88rem;font-weight:600;background:linear-gradient(to top,rgba(26,10,8,.85),rgba(26,10,8,0))}
+
+/* ---------- footer ---------- */
+.footer{background:var(--navy);color:var(--navy-ink-70);padding:4.5rem 0 2.5rem}
+.footer a{color:var(--navy-ink-70);text-decoration:none}
+.footer a:hover{color:var(--navy-ink)}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.5rem;max-width:var(--container);margin:0 auto;padding:0 24px}
+.footer-logo{background:#fff;border-radius:10px;padding:.6rem .9rem;display:inline-block}
+.footer-logo img{display:block;height:40px;width:auto}
+.footer h4{color:var(--navy-ink);font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;font-size:.92rem}
+.footer-mission{margin-top:1.1rem;font-size:.92rem;max-width:28em;line-height:1.6}
+.footer-legal{max-width:var(--container);margin:3rem auto 0;padding:1.8rem 24px 0;border-top:1px solid rgba(240,242,248,.14);display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.8rem;color:rgba(240,242,248,.55)}
+.footer-legal a{color:rgba(240,242,248,.55)}
+
+/* reveal */
+.rv{opacity:1}
+.motion .rv{opacity:0;transform:translateY(24px)}
+.motion .rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+
+/* ---------- hero: shader + ask-the-site ---------- */
+.hero{position:relative;overflow:clip;min-height:min(86svh,780px);display:flex;align-items:center;padding:4.5rem 0 5rem;background:linear-gradient(to bottom,rgba(101,15,19,.05),rgba(101,15,19,0) 60%)}
+.hero-shader{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-shader canvas{width:100%!important;height:100%!important}
+.hero-shader::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 62% 54% at 34% 44%,rgba(250,249,246,.9) 0%,rgba(250,249,246,.45) 55%,rgba(250,249,246,.06) 100%),
+             linear-gradient(to bottom,rgba(250,249,246,.22),rgba(250,249,246,.6) 92%)}
+.hero-inner{position:relative;z-index:2;max-width:var(--container);margin:0 auto;width:100%;padding:0 24px}
+.hero h1{max-width:16ch;margin-top:1rem}
+.hero-inner .t-lead{max-width:32em;margin-top:1.3rem}
+.asker{background:var(--surface);border:1px solid rgba(33,26,23,.14);border-radius:16px;padding:1.7rem;box-shadow:0 8px 30px rgba(33,26,23,.07);max-width:640px;margin-top:2.4rem}
+.asker h2{font-family:"Source Serif 4",Georgia,serif;font-size:1.08rem;font-weight:600;margin-bottom:.9rem}
+.asker form{display:flex;gap:.6rem}
+.asker input{flex:1;min-width:0;padding:.9rem 1.15rem;font:inherit;font-size:.97rem;border:1.5px solid rgba(33,26,23,.22);border-radius:var(--radius);background:var(--paper)}
+.asker input:focus{border-color:var(--maroon);outline:2px solid var(--maroon);outline-offset:1px}
+.asker .hints{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.asker .hints a{font-size:.79rem;font-weight:600;color:var(--maroon);text-decoration:none;border:1px solid rgba(101,15,19,.35);border-radius:var(--radius);padding:.28rem .75rem;transition:all .2s}
+.asker .hints a:hover{background:var(--maroon);color:#fff}
+
+/* assistant pitch mock */
+.chatmock{background:var(--surface);border:1px solid rgba(33,26,23,.14);border-radius:16px;padding:1.5rem;box-shadow:0 8px 30px rgba(33,26,23,.07)}
+.chatmock .msg{max-width:88%;padding:.8rem 1.05rem;border-radius:14px;font-size:.92rem;line-height:1.5}
+.chatmock .q{background:var(--mist);margin-left:auto;border-bottom-right-radius:4px}
+.chatmock .a{background:var(--navy);color:var(--navy-ink);margin-top:.8rem;border-bottom-left-radius:4px}
+.chatmock .a small{display:block;margin-top:.55rem;font-size:.76rem;color:#aebadf}
+
+@media (max-width:960px){
+  .nav-links{position:absolute;top:72px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;padding:1.2rem 24px 2rem;border-bottom:1px solid rgba(33,26,23,.1);display:none;max-height:calc(100vh - 72px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links>li{display:block}
+  .nav-links>li>a{display:block;padding:.9rem 0;font-size:1.15rem;font-weight:700;color:var(--ink)}
+  .nav-toggle{display:block}
+  .nav-inner{gap:.9rem;padding:0 16px}
+  .brand img{height:36px}
+  .nav .btn-primary{padding:.6rem 1.05rem;font-size:.85rem}
+  .pad{padding:4.2rem 0}
+  .cards,.vidgrid{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:2.5rem}
+  .proof-inner{grid-template-columns:1fr 1fr;gap:1.4rem}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .hero{min-height:0;padding:3.6rem 0 4rem}
+}
+@media (max-width:560px){.footer-top{grid-template-columns:1fr}.asker form{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion .rv{opacity:1;transform:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<p class="concept-note">Website-redesign concept by Midnight Space, not affiliated with or endorsed by the Canadian Simmental Association · <a href="assistant.html">Try the site-scoped assistant</a></p>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Canadian Simmental Association, home">
+      <img src="images/csa-logo.png" alt="Canadian Simmental Association" width="120" height="44">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="assistant.html">Assistant</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="associations.html">Associations</a></li>
+        <li><a href="ycsa.html">YCSA</a></li>
+        <li><a href="videos.html">Videos</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="http://bmmi.cgenregistry.ca/csa/Animal_Search.aspx" target="_blank" rel="noopener">Herdbook search</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO: shader + ask-the-site launcher -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-shader" id="hero-shader" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="t-eyebrow rv">Canadian Simmental Association · Since 1969</p>
+      <h1 class="disp t-hero rv" id="hero-h">The national home of Simmental.</h1>
+      <p class="t-lead rv">Registry, events, and breed resources for members, breeders, and buyers from coast to coast. This concept shows what a rebuilt simmental.com could feel like.</p>
+      <div class="asker rv">
+        <h2>Ask the site anything</h2>
+        <form action="assistant.html" method="get">
+          <label class="vh" for="q">Ask a question about the CSA</label>
+          <input type="search" id="q" name="q" placeholder="Try: how do I register a calf?">
+          <button class="btn btn-primary" type="submit">Ask</button>
+        </form>
+        <div class="hints">
+          <a href="assistant.html?q=How%20do%20I%20register%20a%20calf%3F">Registering a calf</a>
+          <a href="assistant.html?q=When%20is%20the%20YCSA%20National%20Classic%3F">National Classic dates</a>
+          <a href="assistant.html?q=What%20is%20Total%20Herd%20Enrollment%3F">What is THE?</a>
+          <a href="assistant.html?q=How%20do%20I%20contact%20my%20provincial%20association%3F">Provincial contacts</a>
+        </div>
+        <p class="t-source" style="margin-top:1rem">A working preview of the AI assistant in the CSA's RFP: it answers from this site's content only, and says so when it can't.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <div class="proof" role="group" aria-label="The CSA in numbers">
+    <div class="proof-inner">
+      <div class="rv"><b>1969</b><span>the year the CSA was formed, two years after Parisien arrived</span></div>
+      <div class="rv"><b>7</b><span>provincial associations, each with its own managed section</span></div>
+      <div class="rv"><b>45+</b><span>real 2026 events already in this concept's calendar</span></div>
+      <div class="rv"><b>2</b><span>languages served, English and French</span></div>
+    </div>
+  </div>
+
+  <!-- FULL-BLEED BAND: their own photo -->
+  <div class="band">
+    <img src="images/csa-hero.jpg" alt="A Simmental cow and her calf standing together at pasture" width="1600" height="1200" fetchpriority="high" decoding="async">
+    <div class="band-cap">
+      <div class="wrap">
+        <p class="disp t-title">One of Canada's largest and most influential beef breeds.</p>
+        <p class="t-source">Photography © Canadian Simmental Association, from simmental.com · <a href="credits.html" style="color:inherit">Image credits</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOST REQUESTED -->
+  <section class="pad" aria-labelledby="most-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="t-eyebrow rv">Most requested</p>
+          <h2 class="disp t-display rv" id="most-h">What members come here to do.</h2>
+        </div>
+        <a class="btn btn-quiet rv" href="assistant.html">Or just ask the assistant</a>
+      </div>
+      <div class="cards">
+        <a class="card rv" href="http://bmmi.cgenregistry.ca/csa/Animal_Search.aspx" target="_blank" rel="noopener"><div class="card-body"><span class="k">Registry</span><h3>Search the herdbook</h3><p>Animal search, EPDs, and pedigrees in the CSA's online registry.</p><span class="foot">Opens the live registry →</span></div></a>
+        <a class="card rv" href="https://www.simmental.com/registry.html" target="_blank" rel="noopener"><div class="card-body"><span class="k">Forms</span><h3>Registry and forms</h3><p>Membership applications, THE enrollment, DNA requirements, and every form in one place.</p><span class="foot">On the live site →</span></div></a>
+        <a class="card rv" href="events.html"><div class="card-body"><span class="k">Events</span><h3>2026 event calendar</h3><p>Shows, sales, and AGMs across the country, with member-submitted events built in.</p><span class="foot">See the concept →</span></div></a>
+        <a class="card rv" href="marketplace.html"><div class="card-body"><span class="k">International</span><h3>Marketplace listings</h3><p>Member cattle and genetics, browsable by international buyers without a login.</p><span class="foot">See the concept →</span></div></a>
+        <a class="card rv" href="associations.html"><div class="card-body"><span class="k">Provincial</span><h3>Your provincial association</h3><p>Seven associations, each with its own section, documents, and contacts.</p><span class="foot">See the concept →</span></div></a>
+        <a class="card rv" href="https://simmental.com/PDF/Regsitry/Member%20Info/CANADIAN%20SIMMENTAL%20ASSOCIATION%20APPLICATION.pdf" target="_blank" rel="noopener"><div class="card-body"><span class="k">Membership</span><h3>Join the CSA</h3><p>The real membership application, in English or French. Adhérez dès maintenant.</p><span class="foot">Application PDF →</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CMS PITCH: real notices -->
+  <section class="navy-band pad" aria-labelledby="news-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="t-eyebrow rv">News and notices</p>
+          <h2 class="disp t-display rv" id="news-h">Post once. It lands everywhere.</h2>
+        </div>
+      </div>
+      <div class="cards">
+        <article class="card rv"><div class="card-body"><span class="k">Important notice</span><h3>Website redesign RFP released</h3><p>The CSA invites proposals for the redesign of simmental.com. Deadline August 4, 2026.</p><span class="foot">A real notice from the current site</span></div></article>
+        <article class="card rv"><div class="card-body"><span class="k">Important notice</span><h3>Members vote in favour of 2026 by-law amendments</h3><p>All proposed 2026 by-law amendments passed the member ballot.</p><span class="foot">A real notice from the current site</span></div></article>
+        <article class="card rv"><div class="card-body"><span class="k">Convention</span><h3>2026 CSA AGM and Convention</h3><p>July 23 to 26 in the Annapolis Valley, NS, alongside the YCSA National Classic.</p><span class="foot">A real event from the current site</span></div></article>
+      </div>
+      <p class="t-source rv" style="color:rgba(240,242,248,.6);margin-top:1.2rem">In the rebuilt site, staff publish a notice once in the CMS and it appears on the homepage, the news page, and the e-newsletter feed together. No HTML editing.</p>
+    </div>
+  </section>
+
+  <!-- ASSISTANT PITCH -->
+  <section class="pad" aria-labelledby="ai-h">
+    <div class="wrap split">
+      <div>
+        <p class="t-eyebrow rv">The assistant</p>
+        <h2 class="disp t-display rv" id="ai-h">Answers, scoped to the site.</h2>
+        <p class="t-lead rv">The RFP asks for an AI chatbot that knows this website and nothing else. This concept ships with a working preview: it retrieves from pages like Registry, Events, and YCSA, cites the page it used, and declines anything out of scope.</p>
+        <div class="rv" style="margin-top:1.8rem"><a class="btn btn-primary" href="assistant.html">Try the assistant</a></div>
+      </div>
+      <div class="chatmock rv" role="img" aria-label="Example conversation: a visitor asks about Total Herd Enrollment and the assistant answers from the registry page">
+        <p class="msg q">What is Total Herd Enrollment?</p>
+        <p class="msg a">THE participants enroll all active registered females in their herd for a single fee per cow on an annual basis. Yearly enrollment covers registration of a calf or twins, transfers, embryo transplant calves, and in-herd performance reports.<small>Source: Registry and Forms</small></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFFILIATES -->
+  <section class="pad" style="padding-top:0" aria-labelledby="fam-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="t-eyebrow rv">One site, every group</p>
+          <h2 class="disp t-display rv" id="fam-h">Room for the whole Simmental family.</h2>
+        </div>
+      </div>
+      <div class="duo">
+        <a class="card rv" href="ycsa.html">
+          <span class="logo-box"><img src="images/ycsa-logo.png" alt="" width="110" height="110" loading="lazy"></span>
+          <div class="card-body"><span class="k">Youth</span><h3>Young Canadian Simmental Association</h3><p>Its own section, its own look, and its own editors if the YCSA wants them.</p><span class="foot">See the YCSA concept →</span></div>
+        </a>
+        <a class="card rv" href="associations.html#foundation">
+          <span class="logo-box"><img src="images/fcsf-logo.png" alt="" width="110" height="110" loading="lazy"></span>
+          <div class="card-body"><span class="k">Foundation</span><h3>Friends of Canadian Simmental Foundation</h3><p>Scholarships, fundraising, and a home that can take donations later without rebuilding.</p><span class="foot">See the sections concept →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="pad" style="padding-top:0" aria-labelledby="vid-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="t-eyebrow rv">Video library</p>
+          <h2 class="disp t-display rv" id="vid-h">The CSA's videos, organized.</h2>
+        </div>
+        <a class="btn btn-quiet rv" href="videos.html">Browse the library</a>
+      </div>
+      <div class="vidgrid">
+        <a class="vid rv" href="videos.html"><img src="https://i.ytimg.com/vi/rDt3OPjeOWw/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="play" aria-hidden="true"></span><figcaption>Canadian Simmental Association</figcaption></a>
+        <a class="vid rv" href="videos.html"><img src="https://i.ytimg.com/vi/P1A0Hgjzeys/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="play" aria-hidden="true"></span><figcaption>Leading genomic research</figcaption></a>
+        <a class="vid rv" href="videos.html"><img src="https://i.ytimg.com/vi/fhyoELDMzPw/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="play" aria-hidden="true"></span><figcaption>Legacy Media: Ron Nolan, Bar 5</figcaption></a>
+      </div>
+      <p class="t-source rv" style="margin-top:1rem">Real videos from the CSA's YouTube channel. Staff add a video by pasting its URL in the CMS. No embed code.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="maroon-band pad" aria-labelledby="cta-h">
+    <div class="wrap">
+      <p class="t-eyebrow rv" style="color:rgba(255,255,255,.85)">Explore the concept</p>
+      <h2 class="disp t-display rv" id="cta-h">Built to be run by the people who run the CSA.</h2>
+      <p class="rv">Every page here is powered by simple structured content a non-technical editor can change. That is the whole point.</p>
+      <a class="btn btn-lg rv" href="assistant.html">Start with the assistant</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo"><img src="images/csa-logo.png" alt="Canadian Simmental Association" width="109" height="40"></span>
+      <p class="footer-mission">Canadian Simmental Association · #13, 4101 19th Street NE, Calgary, Alberta T2E 7C4 · (403) 250-7979 · Toll free 1-866-860-6051 · cansim@simmental.com</p>
+    </div>
+    <nav aria-label="Concept pages"><h4>Concept</h4><ul><li><a href="assistant.html">Site assistant</a></li><li><a href="events.html">Event calendar</a></li><li><a href="marketplace.html">Marketplace</a></li><li><a href="associations.html">Provincial associations</a></li></ul></nav>
+    <nav aria-label="More"><h4>More</h4><ul><li><a href="ycsa.html">YCSA</a></li><li><a href="videos.html">Video library</a></li><li><a href="credits.html">Image credits</a></li></ul></nav>
+    <nav aria-label="The real CSA"><h4>The real CSA</h4><ul><li><a href="https://www.simmental.com" target="_blank" rel="noopener">simmental.com</a></li><li><a href="http://bmmi.cgenregistry.ca/csa/Animal_Search.aspx" target="_blank" rel="noopener">Herdbook search</a></li><li><a href="http://www.simmentalcountry.com/" target="_blank" rel="noopener">Simmental Country</a></li><li><a href="http://www.simmentalfoundation.com/" target="_blank" rel="noopener">Foundation</a></li></ul></nav>
+  </div>
+  <div class="footer-legal">
+    <p>Logos and photography © Canadian Simmental Association. Used here solely to illustrate this unsolicited concept; removed on request.</p>
+    <p>Concept by <a href="https://midnightspaceconsultancy.com">Midnight Space</a>, not affiliated with or endorsed by the Canadian Simmental Association.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous"></script>
+<script>
+const toggle=document.querySelector('.nav-toggle'),links=document.getElementById('nav-links');
+toggle.addEventListener('click',()=>{const o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(o));});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('motion');
+  setTimeout(()=>{if(!ScrollTrigger.getAll().length)document.querySelectorAll('.rv:not(.in)').forEach(el=>el.classList.add('in'));},3000);
+  document.querySelectorAll('.hero .rv').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),180+i*90));
+  ScrollTrigger.batch('.rv:not(.hero .rv)',{start:'top 88%',once:true,onEnter:b=>b.forEach((el,i)=>setTimeout(()=>el.classList.add('in'),i*80))});
+  document.querySelectorAll('.proof b').forEach(el=>{
+    const m=el.textContent.trim().match(/^([\d,]+)(.*)$/); if(!m)return;
+    const target=parseInt(m[1].replace(/,/g,''),10),suffix=m[2],obj={v:0};
+    gsap.to(obj,{v:target,duration:1.6,ease:'power2.out',
+      scrollTrigger:{trigger:el,start:'top 92%',once:true},
+      onUpdate(){el.textContent=String(Math.round(obj.v))+suffix;}});
+  });
+  document.querySelectorAll('.band').forEach(b=>{
+    const img=b.querySelector('img'); if(!img)return;
+    gsap.fromTo(img,{yPercent:-7,scale:1.14},{yPercent:7,scale:1.14,ease:'none',
+      scrollTrigger:{trigger:b,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+}
+</script>
+<script type="module">
+/* Hero shader background: the Axion Studio preset (Swirl → ChromaFlow →
+   FlutedGlass → FilmGrain, `shaders` package), regraded to CSA maroon on
+   warm parchment. Pure enhancement: any failure leaves the plain hero. */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const mountShader = async () => {
+    const host = document.getElementById('hero-shader');
+    if (!host) return;
+    try {
+      const [{ default: React }, { createRoot }, S] = await Promise.all([
+        import('https://esm.sh/react@18.3.1'),
+        import('https://esm.sh/react-dom@18.3.1/client'),
+        import('https://esm.sh/shaders@2.5.124/react?deps=react@18.3.1,react-dom@18.3.1'),
+      ]);
+      const e = React.createElement;
+      const stage = document.createElement('div');
+      stage.style.cssText = 'position:absolute;inset:0';
+      host.prepend(stage);
+      createRoot(stage).render(
+        e(S.Shader, { style: { width: '100%', height: '100%' } },
+          e(S.Swirl, { colorA: '#faf9f6', colorB: '#efe7db', detail: 1.7 }),
+          e(S.ChromaFlow, {
+            baseColor: '#faf9f6',
+            downColor: '#650f13', leftColor: '#650f13',
+            rightColor: '#650f13', upColor: '#650f13',
+            momentum: 13, radius: 3.5,
+          }),
+          e(S.FlutedGlass, {
+            aberration: 0.61, angle: 31, frequency: 8,
+            highlight: 0.12, highlightSoftness: 0, lightAngle: -90,
+            refraction: 4, shape: 'rounded', softness: 1, speed: 0.15,
+          }),
+          e(S.FilmGrain, { strength: 0.05 })
+        )
+      );
+    } catch (err) {
+      console.warn('hero shader skipped:', err && err.message);
+    }
+  };
+  if (document.readyState === 'complete') setTimeout(mountShader, 300);
+  else window.addEventListener('load', () => setTimeout(mountShader, 300), { once: true });
+}
+</script>
+</body>
+</html>

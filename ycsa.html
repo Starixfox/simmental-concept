@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YCSA · Canadian Simmental Association Concept</title>
+<meta name="description" content="The Young Canadian Simmental Association section of the CSA redesign concept: its own accent colour inside the same site, membership details, the 2026 National Classic, TEAM Conference, PeeWee division, and scholarships. Unaffiliated concept by Midnight Space.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L18 10 L24 7 L21 13 L29 14 L22 18 L26 25 L18 21 L16 29 L14 21 L6 25 L10 18 L3 14 L11 13 L8 7 L14 10 Z' fill='%2324439c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#211a17; --ink-72:rgba(33,26,23,.76); --ink-56:rgba(33,26,23,.64);
+  --paper:#faf9f6; --mist:#f2ede6; --surface:#ffffff;
+  --maroon:#650f13; --maroon-deep:#4c0b0e; --red:#b72025;
+  --navy:#1c2753; --navy-ink:#f0f2f8; --navy-ink-70:rgba(240,242,248,.78);
+  --radius:999px; --container:1180px;
+  --ease:cubic-bezier(0.625,0.05,0,1);
+}
+/* YCSA accent swap, per RFP 2.4.6: the same accent tokens take youth-blue
+   values inside <main> only. The nav and footer sit outside <main> and keep
+   the CSA maroon, so the section reads as part of the same site. */
+main{--maroon:#24439c;--maroon-deep:#1a3277;--red:#2b6cb0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Hanken Grotesk",-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--maroon);color:#fff}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.disp{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-0.015em;line-height:1.06}
+.t-hero{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:700}
+.t-display{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.t-lead{font-size:clamp(1.06rem,1.5vw,1.24rem);color:var(--ink-72);line-height:1.55}
+.t-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--maroon)}
+.t-source{font-size:.82rem;color:var(--ink-56);line-height:1.5}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:6px;transition:top .2s;text-decoration:none;font-weight:600}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:3px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.concept-note{background:var(--navy);color:var(--navy-ink-70);text-align:center;font-size:.8rem;padding:.45rem 1rem}
+.concept-note a{color:var(--navy-ink)}
+.nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,.92);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(33,26,23,.1)}
+.nav-inner{display:flex;align-items:center;gap:1.6rem;height:72px;max-width:var(--container);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.brand img{display:block;height:44px;width:auto}
+.nav-links{display:flex;gap:1.4rem;list-style:none}
+.nav-links>li{display:flex;align-items:center}
+.nav-links a{color:var(--ink-72);text-decoration:none;font-size:.94rem;font-weight:600;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
+.nav-links>li>a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--maroon)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius);text-decoration:none;font-weight:700;border:none;cursor:pointer;font-family:"Hanken Grotesk",sans-serif;transition:transform .18s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--maroon);color:#fff;padding:.7rem 1.5rem;font-size:.94rem}
+.btn-primary:hover{background:var(--maroon-deep)}
+.btn-ghost{background:none;color:var(--maroon);padding:.65rem 1.4rem;font-size:.94rem;border:1.5px solid rgba(36,67,156,.45)}
+.btn-ghost:hover{background:rgba(36,67,156,.08)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:.5rem}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s var(--ease)}
+section{scroll-margin-top:88px}
+.pad{padding:5rem 0}
+.demo-note{display:inline-block;background:var(--mist);border-radius:8px;padding:.5rem .9rem;font-size:.8rem;color:var(--ink-56);margin-top:1.2rem}
+.demo-note.accent{background:#eef1f9;border:1px solid rgba(36,67,156,.3);color:var(--ink-72)}
+
+/* ---------- hero ---------- */
+.ahero{padding:3.6rem 0 2.6rem;text-align:center;background:linear-gradient(to bottom,rgba(36,67,156,.06),rgba(36,67,156,0) 70%)}
+.ahero h1{max-width:18ch;margin:1rem auto 0}
+.ahero .t-lead{max-width:36em;margin:1.2rem auto 0}
+.ycsa-logo{display:block;height:110px;width:auto;max-width:80%;margin:0 auto 1.4rem;object-fit:contain}
+.hero-cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem}
+
+/* ---------- join ---------- */
+.join-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.join-card{background:var(--surface);border:1px solid rgba(33,26,23,.13);border-radius:18px;padding:2rem;box-shadow:0 8px 30px rgba(33,26,23,.06)}
+.fees{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:1.7rem}
+.fees dt{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-56)}
+.fees dd{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(1.25rem,2vw,1.65rem);color:var(--maroon);line-height:1.15;margin-top:.3rem}
+.fees dd span{display:block;font-family:"Hanken Grotesk",sans-serif;font-weight:600;font-size:.82rem;color:var(--ink-72);margin-top:.15rem}
+.join-card .t-source{margin-top:1rem}
+
+/* ---------- national classic feature ---------- */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.figure{margin:0}
+.figure img{display:block;width:100%;height:auto;border-radius:14px}
+.figure figcaption{font-size:.78rem;color:var(--ink-56);margin-top:.55rem}
+.figure figcaption a{color:var(--maroon)}
+.facts{list-style:none;margin-top:1.6rem}
+.facts li{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:.85rem 0;border-top:1px solid rgba(33,26,23,.12)}
+.facts li:last-child{border-bottom:1px solid rgba(33,26,23,.12)}
+.facts .k{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);padding-top:.2rem}
+.facts a{color:var(--maroon)}
+
+/* ---------- programs / cards ---------- */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.cols-2{grid-template-columns:1fr 1fr}
+.col{background:var(--surface);border:1px solid rgba(33,26,23,.13);border-radius:14px;padding:1.5rem}
+.col h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.2rem;margin-bottom:.5rem}
+.col p{font-size:.93rem;color:var(--ink-72)}
+.col .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);background:rgba(36,67,156,.09);border-radius:var(--radius);padding:.25rem .7rem;margin-bottom:.8rem}
+.col a{color:var(--maroon)}
+
+/* ---------- scholarships ---------- */
+.mist-band{background:var(--mist)}
+.deadline{display:inline-flex;align-items:center;gap:.5rem;background:var(--navy);color:var(--navy-ink);border-radius:var(--radius);padding:.5rem 1.15rem;font-weight:700;font-size:.9rem}
+.sch-foot{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin-top:2rem}
+.sch-foot .t-source{margin:0}
+.sch-foot .t-source a{color:var(--maroon)}
+
+/* ---------- provincial shows ---------- */
+.evlist{list-style:none;margin-top:2.2rem}
+.evlist li{display:grid;grid-template-columns:170px 1fr auto;gap:1rem;align-items:baseline;padding:1rem 0;border-top:1px solid rgba(33,26,23,.12)}
+.evlist li:last-child{border-bottom:1px solid rgba(33,26,23,.12)}
+.ev-date{font-size:.85rem;font-weight:700;color:var(--maroon)}
+.ev-name{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.1rem}
+.ev-loc{font-size:.9rem;color:var(--ink-56)}
+.ev-loc a{color:var(--maroon)}
+
+/* ---------- navy band ---------- */
+.navy-band{background:var(--navy);color:var(--navy-ink)}
+.navy-band .t-eyebrow{color:#aebadf}
+.navy-band h2{color:#fff}
+.navy-band p{color:var(--navy-ink-70)}
+.footer{background:var(--navy);color:var(--navy-ink-70);padding:3.5rem 0 2.5rem}
+.footer a{color:var(--navy-ink-70)}
+.footer a:hover{color:var(--navy-ink)}
+.footer-legal{max-width:var(--container);margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.8rem;color:rgba(240,242,248,.55)}
+.footer-legal a{color:rgba(240,242,248,.55)}
+.rv{opacity:1}
+.motion .rv{opacity:0;transform:translateY(24px)}
+.motion .rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+@media (max-width:960px){
+  .nav-links{position:absolute;top:72px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;padding:1.2rem 24px 2rem;border-bottom:1px solid rgba(33,26,23,.1);display:none;max-height:calc(100vh - 72px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links>li{display:block}
+  .nav-links>li>a{display:block;padding:.9rem 0;font-size:1.15rem;font-weight:700;color:var(--ink)}
+  .nav-toggle{display:block}
+  .nav-inner{gap:.9rem;padding:0 16px}
+  .brand img{height:36px}
+  .nav .btn-primary{padding:.6rem 1.05rem;font-size:.85rem}
+  .pad{padding:3.6rem 0}
+  .cols{grid-template-columns:1fr}
+  .join-grid{grid-template-columns:1fr;gap:2rem}
+  .feature{grid-template-columns:1fr;gap:2rem}
+  .ycsa-logo{height:84px}
+}
+@media (max-width:560px){
+  .fees{grid-template-columns:1fr;gap:1rem}
+  .facts li{grid-template-columns:1fr;gap:.15rem}
+  .evlist li{grid-template-columns:1fr;gap:.15rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion .rv{opacity:1;transform:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<p class="concept-note">Website-redesign concept by Midnight Space, not affiliated with or endorsed by the Canadian Simmental Association · <a href="credits.html">Credits</a></p>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Canadian Simmental Association, home">
+      <img src="images/csa-logo.png" alt="Canadian Simmental Association" width="120" height="44">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="assistant.html">Assistant</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="associations.html">Associations</a></li>
+        <li><a href="ycsa.html" aria-current="page">YCSA</a></li>
+        <li><a href="videos.html">Videos</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="http://bmmi.cgenregistry.ca/csa/Animal_Search.aspx" target="_blank" rel="noopener">Herdbook search</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="ahero" aria-labelledby="yh">
+    <div class="wrap">
+      <img class="ycsa-logo rv" src="images/ycsa-logo.png" alt="Young Canadian Simmental Association logo">
+      <p class="t-eyebrow rv">Young Canadian Simmental Association</p>
+      <h1 class="disp t-hero rv" id="yh">Youth, cattle, and a section of their own.</h1>
+      <p class="t-lead rv">The YCSA is the CSA's junior program, and it is open to everyone 25 or younger by January 1. You do not need to own registered Simmental cattle to belong.</p>
+      <div class="hero-cta rv">
+        <a class="btn btn-primary" href="#join">Join the YCSA</a>
+        <a class="btn btn-ghost" href="#classic">2026 National Classic</a>
+      </div>
+      <p class="demo-note accent rv">This section runs on the same site with its own accent colour, exactly what the RFP asks for the YCSA.</p>
+    </div>
+  </section>
+
+  <section id="join" class="pad" aria-labelledby="join-h">
+    <div class="wrap join-grid">
+      <div>
+        <p class="t-eyebrow rv">Membership</p>
+        <h2 class="disp t-display rv" id="join-h">Joining the YCSA</h2>
+        <p class="t-lead rv" style="margin-top:1rem">Membership is open to everyone, whether or not you own registered Simmental cattle. The only requirement is age: 25 or younger by January 1.</p>
+        <p class="t-source rv" style="margin-top:1rem">Questions about joining go to the YCSA coordinator, Rae-Lee Erickson: <a href="mailto:ycsacoordinator@simmental.com" style="color:var(--maroon)">ycsacoordinator@simmental.com</a> or <a href="tel:+15872232331" style="color:var(--maroon)">(587) 223-2331</a>.</p>
+      </div>
+      <div class="join-card rv">
+        <dl class="fees">
+          <div><dt>To join</dt><dd>$25.00 <span>plus taxes</span></dd></div>
+          <div><dt>Activity fee</dt><dd>$10 <span>per year</span></dd></div>
+          <div><dt>Age limit</dt><dd>25 or younger <span>by January 1</span></dd></div>
+        </dl>
+        <a class="btn btn-primary" href="https://www.simmental.com/PDF/YCSA/YCSA%20Application%20for%20Membership%20REVISED.pdf" target="_blank" rel="noopener">Membership form (PDF)</a>
+        <p class="t-source">This is the CSA's real application form, hosted on simmental.com. In the production build it would also exist as an accessible online form that reaches the office directly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="classic" class="pad" aria-labelledby="classic-h" style="padding-top:0">
+    <div class="wrap feature">
+      <div>
+        <p class="t-eyebrow rv">The national show</p>
+        <h2 class="disp t-display rv" id="classic-h">2026 YCSA National Classic</h2>
+        <ul class="facts">
+          <li class="rv"><span class="k">When</span><span>July 22 to 26, 2026</span></li>
+          <li class="rv"><span class="k">Where</span><span>Windsor, Nova Scotia</span></li>
+          <li class="rv"><span class="k">YCSA AGM</span><span>Friday July 24, 2026</span></li>
+          <li class="rv"><span class="k">Coordinator</span><span>Rae-Lee Erickson · <a href="mailto:ycsacoordinator@simmental.com">ycsacoordinator@simmental.com</a> · <a href="tel:+15872232331">(587) 223-2331</a></span></li>
+        </ul>
+        <p class="t-source rv" style="margin-top:1.2rem">The Classic runs alongside the CSA Convention week in Nova Scotia. See the full 2026 calendar on the <a href="events.html" style="color:var(--maroon)">Events page</a>.</p>
+      </div>
+      <figure class="figure rv">
+        <img src="images/csa-band.jpg" alt="A group of Simmental cattle photographed for the Canadian Simmental Association" width="1600" height="1411">
+        <figcaption>Photography © Canadian Simmental Association, from simmental.com · <a href="credits.html">Credits</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="programs" class="pad" aria-labelledby="prog-h" style="padding-top:0">
+    <div class="wrap">
+      <p class="t-eyebrow rv">Beyond the show ring</p>
+      <h2 class="disp t-display rv" id="prog-h" style="max-width:22ch">Two programs worth knowing.</h2>
+      <div class="cols cols-2" style="margin-top:2.4rem">
+        <div class="col rv">
+          <span class="tag">May 1 to 3, 2026 · Saskatoon, SK</span>
+          <h3>TEAM Conference</h3>
+          <p>Together Everyone Achieves More: a two-day leadership conference for youth aged 14 to 25. YCSA membership is not required to attend.</p>
+        </div>
+        <div class="col rv">
+          <span class="tag">At the classics</span>
+          <h3>PeeWee division</h3>
+          <p>The PeeWee age division is about participation, not placings: there are no placements, and every PeeWee is accompanied in the ring by a Senior or Intermediate member.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scholarships" class="mist-band pad" aria-labelledby="sch-h">
+    <div class="wrap">
+      <p class="t-eyebrow rv">With the Friends of Canadian Simmental Foundation</p>
+      <h2 class="disp t-display rv" id="sch-h">Scholarships</h2>
+      <div class="cols" style="margin-top:2.4rem">
+        <div class="col rv">
+          <h3>FCSF Scholarship</h3>
+          <p>Administered with the Friends of Canadian Simmental Foundation. A maximum of two FCSF scholarships or bursaries may be received per lifetime.</p>
+        </div>
+        <div class="col rv">
+          <h3>Dr. Allan A. Dixon Memorial Scholarship</h3>
+          <p>Named for Dr. Allan A. Dixon, CSA President in 1970-71 and 1974-75.</p>
+        </div>
+        <div class="col rv">
+          <h3>Trevor Vance Memorial Scholarship</h3>
+          <p>Awarded in memory of Trevor Vance. Criteria and application details are on the Foundation's site.</p>
+        </div>
+      </div>
+      <div class="sch-foot rv">
+        <span class="deadline">2026 applications close September 30</span>
+        <a class="btn btn-ghost" href="http://www.simmentalfoundation.com/scholarships.html" target="_blank" rel="noopener">Details at simmentalfoundation.com</a>
+        <p class="t-source">Provincial scholarships are also offered through the <a href="associations.html">provincial associations</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="shows" class="pad" aria-labelledby="shows-h">
+    <div class="wrap">
+      <p class="t-eyebrow rv">Summer 2026</p>
+      <h2 class="disp t-display rv" id="shows-h">Provincial YCSA shows.</h2>
+      <ul class="evlist">
+        <li class="rv">
+          <span class="ev-date">Jul 2 to 5</span>
+          <span class="ev-name">Quebec Junior Beef Show</span>
+          <span class="ev-loc">Ayer's Cliff, QC</span>
+        </li>
+        <li class="rv">
+          <span class="ev-date">Jul 17 to 19</span>
+          <span class="ev-name">Saskatchewan Tiger Lily Classic</span>
+          <span class="ev-loc">Weyburn, SK</span>
+        </li>
+        <li class="rv">
+          <span class="ev-date">Jul 30 to Aug 2</span>
+          <span class="ev-name">Wild Rose Classic</span>
+          <span class="ev-loc">Stettler, AB</span>
+        </li>
+        <li class="rv">
+          <span class="ev-date">Jul 30 to Aug 2</span>
+          <span class="ev-name">Ontario YCSA</span>
+          <span class="ev-loc">West Niagara Fairgrounds, ON</span>
+        </li>
+        <li class="rv">
+          <span class="ev-date">Manitoba</span>
+          <span class="ev-name">Manitoba youth events</span>
+          <span class="ev-loc">Listings at <a href="https://www.mbsimmental.com" target="_blank" rel="noopener">mbsimmental.com</a></span>
+        </li>
+      </ul>
+      <p class="t-source rv" style="margin-top:1.4rem">Dates from the CSA's 2026 events list. The full calendar, national and provincial, lives on this concept's <a href="events.html" style="color:var(--maroon)">Events page</a>.</p>
+    </div>
+  </section>
+
+  <section class="navy-band pad" aria-labelledby="note-h">
+    <div class="wrap">
+      <p class="t-eyebrow rv">Editor's note</p>
+      <h2 class="disp t-display rv" id="note-h" style="max-width:22ch">One section, two ways to run it.</h2>
+      <p class="t-lead rv" style="color:var(--navy-ink-70);max-width:46em;margin-top:1.2rem">In production this section works like the provincial association sections: CSA staff can manage every YCSA page centrally, or the YCSA can hold a scoped editor login that reaches only its own pages. Same templates, same hosting, same CMS. No second website to maintain.</p>
+      <p class="t-source rv" style="color:rgba(240,242,248,.6);margin-top:1.6rem">This page demonstrates RFP item 2.4.6: a distinct youth section inside the same website, carrying its own accent colour while the navigation and footer stay identical.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-legal">
+    <p>Canadian Simmental Association · #13, 4101 19th Street NE, Calgary AB T2E 7C4 · (403) 250-7979 · cansim@simmental.com</p>
+    <p>Concept by <a href="https://midnightspaceconsultancy.com">Midnight Space</a>, not affiliated with the CSA. <a href="credits.html">Credits</a></p>
+  </div>
+</footer>
+
+<script>
+/* nav + reveals */
+const toggle=document.querySelector('.nav-toggle'),links=document.getElementById('nav-links');
+toggle.addEventListener('click',()=>{const o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(o));});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('motion');
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.rv').forEach((el,i)=>{io.observe(el);});
+  setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');}),400);
+}
+</script>
+</body>
+</html>

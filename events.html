@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Event Calendar · Canadian Simmental Association Concept</title>
+<meta name="description" content="A working 2026 event calendar concept for simmental.com: one structured event list drives a grouped list view, a month grid, province and text filters, and a member submission flow with staff approval. Unaffiliated concept by Midnight Space.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L18 10 L24 7 L21 13 L29 14 L22 18 L26 25 L18 21 L16 29 L14 21 L6 25 L10 18 L3 14 L11 13 L8 7 L14 10 Z' fill='%23650f13'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#211a17; --ink-72:rgba(33,26,23,.76); --ink-56:rgba(33,26,23,.64);
+  --paper:#faf9f6; --mist:#f2ede6; --surface:#ffffff;
+  --maroon:#650f13; --maroon-deep:#4c0b0e; --red:#b72025;
+  --navy:#1c2753; --navy-ink:#f0f2f8; --navy-ink-70:rgba(240,242,248,.78);
+  --radius:999px; --container:1180px;
+  --ease:cubic-bezier(0.625,0.05,0,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Hanken Grotesk",-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--maroon);color:#fff}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.disp{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-0.015em;line-height:1.06}
+.t-hero{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:700}
+.t-display{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.t-lead{font-size:clamp(1.06rem,1.5vw,1.24rem);color:var(--ink-72);line-height:1.55}
+.t-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--maroon)}
+.t-source{font-size:.82rem;color:var(--ink-56);line-height:1.5}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:6px;transition:top .2s;text-decoration:none;font-weight:600}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:3px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.concept-note{background:var(--navy);color:var(--navy-ink-70);text-align:center;font-size:.8rem;padding:.45rem 1rem}
+.concept-note a{color:var(--navy-ink)}
+.nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,.92);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(33,26,23,.1)}
+.nav-inner{display:flex;align-items:center;gap:1.6rem;height:72px;max-width:var(--container);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.brand img{display:block;height:44px;width:auto}
+.nav-links{display:flex;gap:1.4rem;list-style:none}
+.nav-links>li{display:flex;align-items:center}
+.nav-links a{color:var(--ink-72);text-decoration:none;font-size:.94rem;font-weight:600;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
+.nav-links>li>a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--maroon)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius);text-decoration:none;font-weight:700;border:none;cursor:pointer;font-family:"Hanken Grotesk",sans-serif;transition:transform .18s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--maroon);color:#fff;padding:.7rem 1.5rem;font-size:.94rem}
+.btn-primary:hover{background:var(--maroon-deep)}
+.btn-ghost{background:none;border:1.5px solid var(--maroon);color:var(--maroon);padding:.6rem 1.3rem;font-size:.9rem}
+.btn-ghost:hover{background:var(--maroon);color:#fff}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:.5rem}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s var(--ease)}
+section{scroll-margin-top:88px}
+.pad{padding:5rem 0}
+.demo-note{display:inline-block;background:var(--mist);border-radius:8px;padding:.5rem .9rem;font-size:.8rem;color:var(--ink-56);margin-top:1.2rem}
+
+/* ---------- hero ---------- */
+.ahero{padding:3.6rem 0 2.6rem;text-align:center;background:linear-gradient(to bottom,rgba(101,15,19,.05),rgba(101,15,19,0) 70%)}
+.ahero h1{max-width:18ch;margin:1rem auto 0}
+.ahero .t-lead{max-width:36em;margin:1.2rem auto 0}
+
+/* ---------- calendar controls ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.seg{display:inline-flex;border:1.5px solid rgba(33,26,23,.22);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-size:.88rem;font-weight:700;padding:.55rem 1.15rem;border:none;background:none;cursor:pointer;color:var(--ink-72);transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--maroon);color:#fff}
+.control-select,.control-input{font:inherit;font-size:.9rem;padding:.55rem 1rem;border:1.5px solid rgba(33,26,23,.22);border-radius:var(--radius);background:var(--surface);color:var(--ink)}
+.control-select:focus,.control-input:focus{border-color:var(--maroon)}
+.control-input{flex:1;min-width:200px}
+#count{margin-top:1rem}
+
+/* ---------- list view ---------- */
+.month-group{margin-top:2.6rem}
+.month-group h3{font-size:1.35rem;border-bottom:2px solid var(--maroon);padding-bottom:.45rem}
+.ev-list{list-style:none}
+.ev{display:grid;grid-template-columns:160px 1fr auto;gap:1rem;padding:.95rem 0;border-bottom:1px solid rgba(33,26,23,.12);align-items:baseline}
+.ev-date{font-weight:700;font-size:.92rem;color:var(--maroon);white-space:nowrap}
+.ev-name{font-weight:600}
+.ev-loc{display:block;font-size:.85rem;font-weight:400;color:var(--ink-56)}
+.badge-prov{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:.18rem .65rem;border-radius:var(--radius);background:var(--mist);color:var(--ink-72);border:1px solid rgba(33,26,23,.15)}
+
+/* ---------- month grid view ---------- */
+.month-nav{display:flex;align-items:center;gap:1rem;margin-top:2.2rem;flex-wrap:wrap}
+.month-nav h3{font-size:1.35rem;min-width:11ch}
+.mn-btn{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(33,26,23,.25);background:var(--surface);cursor:pointer;font-size:1.05rem;color:var(--ink);display:inline-grid;place-items:center;transition:background .2s,color .2s}
+.mn-btn:hover:not(:disabled){background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.mn-btn:disabled{opacity:.35;cursor:default}
+.month-nav .range{margin-left:auto}
+.cal-wrap{overflow-x:auto;margin-top:1.4rem}
+table.cal{width:100%;border-collapse:collapse;min-width:660px}
+.cal th{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-56);padding:.5rem .4rem;border-bottom:2px solid rgba(33,26,23,.2);text-align:left}
+.cal td{vertical-align:top;border:1px solid rgba(33,26,23,.12);padding:.4rem;height:88px;width:14.28%;background:var(--surface)}
+.cal td.out{background:var(--paper)}
+.cal td.spanday{background:rgba(101,15,19,.06)}
+.cal .dnum{font-size:.78rem;font-weight:700;color:var(--ink-56)}
+.cal .pill{display:block;margin-top:.3rem;font-size:.7rem;font-weight:600;line-height:1.3;background:var(--maroon);color:#fff;border-radius:6px;padding:.18rem .45rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.cal .pill.online{background:var(--navy)}
+
+/* ---------- empty state ---------- */
+.empty{margin-top:2.4rem;background:var(--mist);border-radius:14px;padding:2.4rem;text-align:center}
+.empty p{margin-bottom:1.2rem;color:var(--ink-72)}
+
+/* ---------- submit + queue ---------- */
+.form-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;margin-top:2.4rem;align-items:start}
+.ev-form{background:var(--surface);border:1px solid rgba(33,26,23,.13);border-radius:14px;padding:1.8rem}
+.ev-form label{display:block;font-weight:600;font-size:.9rem;margin:1.1rem 0 .3rem}
+.ev-form label:first-of-type{margin-top:0}
+.ev-form input,.ev-form textarea{width:100%;font:inherit;font-size:.95rem;padding:.7rem .9rem;border:1.5px solid rgba(33,26,23,.22);border-radius:10px;background:var(--surface);color:var(--ink)}
+.ev-form input:focus,.ev-form textarea:focus{border-color:var(--maroon)}
+.ev-form input[aria-invalid="true"],.ev-form textarea[aria-invalid="true"]{border-color:var(--red)}
+.ev-form textarea{min-height:96px;resize:vertical}
+.date-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.hint{font-size:.78rem;font-weight:400;color:var(--ink-56)}
+.form-msg{margin-top:1.1rem;font-size:.88rem;background:var(--mist);border-left:3px solid var(--maroon);padding:.8rem 1rem;border-radius:0 8px 8px 0;color:var(--ink-72)}
+.form-err{margin-top:1.1rem;font-size:.88rem;font-weight:600;color:var(--red)}
+.queue{background:var(--mist);border-radius:14px;padding:1.6rem}
+.queue h3{font-size:1.2rem;margin-bottom:.4rem}
+.q-item{background:var(--surface);border:1px solid rgba(33,26,23,.14);border-radius:10px;padding:1rem;margin-top:1rem}
+.badge-pending{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--maroon);background:#fff;border:1px solid rgba(101,15,19,.45);border-radius:var(--radius);padding:.15rem .65rem}
+.q-name{font-weight:700;margin-top:.5rem}
+.q-meta{font-size:.85rem;color:var(--ink-56)}
+.q-desc{font-size:.88rem;color:var(--ink-72);margin-top:.4rem}
+
+/* ---------- navy band + steps ---------- */
+.navy-band{background:var(--navy);color:var(--navy-ink)}
+.navy-band .t-eyebrow{color:#aebadf}
+.navy-band h2{color:#fff}
+.navy-band p{color:var(--navy-ink-70)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.4rem}
+.step{position:relative;padding:1.3rem 1.3rem 1.3rem;background:rgba(255,255,255,.05);border:1px solid rgba(240,242,248,.18);border-radius:14px}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--navy);font-weight:700;font-size:.9rem;margin-bottom:.7rem}
+.step h3{color:#fff;font-size:1.02rem;font-weight:700;font-family:"Hanken Grotesk",sans-serif;margin-bottom:.35rem}
+.step p{font-size:.87rem}
+
+.footer{background:var(--navy);color:var(--navy-ink-70);padding:3.5rem 0 2.5rem}
+.footer a{color:var(--navy-ink-70)}
+.footer a:hover{color:var(--navy-ink)}
+.footer-legal{max-width:var(--container);margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.8rem;color:rgba(240,242,248,.55)}
+.footer-legal a{color:rgba(240,242,248,.55)}
+.rv{opacity:1}
+.motion .rv{opacity:0;transform:translateY(24px)}
+.motion .rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+@media (max-width:960px){
+  .nav-links{position:absolute;top:72px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;padding:1.2rem 24px 2rem;border-bottom:1px solid rgba(33,26,23,.1);display:none;max-height:calc(100vh - 72px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links>li{display:block}
+  .nav-links>li>a{display:block;padding:.9rem 0;font-size:1.15rem;font-weight:700;color:var(--ink)}
+  .nav-toggle{display:block}
+  .nav-inner{gap:.9rem;padding:0 16px}
+  .brand img{height:36px}
+  .nav .btn-primary{padding:.6rem 1.05rem;font-size:.85rem}
+  .pad{padding:3.6rem 0}
+  .form-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .ev{grid-template-columns:1fr;gap:.15rem}
+  .date-row{grid-template-columns:1fr}
+  .month-nav .range{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion .rv{opacity:1;transform:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<p class="concept-note">Website-redesign concept by Midnight Space, not affiliated with or endorsed by the Canadian Simmental Association · <a href="credits.html">Credits</a></p>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Canadian Simmental Association, home">
+      <img src="images/csa-logo.png" alt="Canadian Simmental Association" width="120" height="44">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="assistant.html">Assistant</a></li>
+        <li><a href="events.html" aria-current="page">Events</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="associations.html">Associations</a></li>
+        <li><a href="ycsa.html">YCSA</a></li>
+        <li><a href="videos.html">Videos</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="http://bmmi.cgenregistry.ca/csa/Animal_Search.aspx" target="_blank" rel="noopener">Herdbook search</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="ahero" aria-labelledby="eh">
+    <div class="wrap">
+      <p class="t-eyebrow rv">One data model, every view</p>
+      <h1 class="disp t-hero rv" id="eh">The 2026 Simmental calendar.</h1>
+      <p class="t-lead rv">Every event below is real, taken from the CSA's current site and rendered from one structured list. The month-by-month list, the grid, the province filter and the search all read the same data. Change the data once, every view updates.</p>
+    </div>
+  </section>
+
+  <section class="pad" style="padding-top:1.5rem" aria-labelledby="cal-h">
+    <div class="wrap">
+      <h2 class="vh" id="cal-h">2026 event calendar</h2>
+      <div class="controls rv">
+        <div class="seg" role="group" aria-label="Calendar view">
+          <button type="button" id="v-list" aria-pressed="true">List by month</button>
+          <button type="button" id="v-grid" aria-pressed="false">Month grid</button>
+        </div>
+        <label class="vh" for="prov">Filter by province</label>
+        <select id="prov" class="control-select">
+          <option value="all">All provinces</option>
+          <option value="BC">British Columbia</option>
+          <option value="AB">Alberta</option>
+          <option value="SK">Saskatchewan</option>
+          <option value="MB">Manitoba</option>
+          <option value="ON">Ontario</option>
+          <option value="QC">Quebec</option>
+          <option value="NS">Nova Scotia</option>
+          <option value="NB">New Brunswick</option>
+          <option value="Online">Online</option>
+        </select>
+        <label class="vh" for="q">Search events by name or place</label>
+        <input type="search" id="q" class="control-input" placeholder="Search name or place" autocomplete="off">
+      </div>
+      <p class="t-source" id="count" role="status"></p>
+
+      <div id="list-view"></div>
+
+      <div id="grid-view" hidden>
+        <div class="month-nav">
+          <button type="button" class="mn-btn" id="m-prev" aria-label="Previous month"><span aria-hidden="true">&larr;</span></button>
+          <h3 class="disp" id="cal-month">July 2026</h3>
+          <button type="button" class="mn-btn" id="m-next" aria-label="Next month"><span aria-hidden="true">&rarr;</span></button>
+          <p class="t-source range">2026 events run June to December</p>
+        </div>
+        <div class="cal-wrap" id="cal-holder"></div>
+        <p class="t-source" style="margin-top:.8rem">A label marks an event's first day in the month shown. Tinted cells mean a multi-day event is still running that day, including events that started in an earlier month.</p>
+      </div>
+
+      <div class="empty" id="empty" hidden>
+        <p>No events match these filters.</p>
+        <button type="button" class="btn btn-ghost" id="reset">Clear filters</button>
+      </div>
+
+      <p class="demo-note">Demo note: all 47 events above are real, sourced from simmental.com/simmentalcountry/events.html, July 2026. Dates and locations as published by the CSA.</p>
+    </div>
+  </section>
+
+  <section class="pad" style="padding-top:0" aria-labelledby="sub-h">
+    <div class="wrap">
+      <p class="t-eyebrow rv">RFP 2.4.4, working</p>
+      <h2 class="disp t-display rv" id="sub-h">Members submit. Staff approve.</h2>
+      <p class="t-lead rv" style="max-width:40em;margin-top:1rem">The RFP asks for an event calendar the membership can feed. This is the working pattern: a public form in front, a staff approval queue behind it. Try it below. The queue here is a mock that lives only on this page.</p>
+
+      <div class="form-grid">
+        <form class="ev-form rv" id="ev-form" aria-labelledby="form-h" novalidate>
+          <h3 class="vh" id="form-h">Submit an event for review</h3>
+          <p class="demo-note" style="margin:0 0 1.1rem">Concept demo form: nothing is sent anywhere.</p>
+          <label for="f-name">Event name</label>
+          <input type="text" id="f-name" name="name" required autocomplete="off">
+          <div class="date-row">
+            <div>
+              <label for="f-start">Start date</label>
+              <input type="date" id="f-start" name="start" required>
+            </div>
+            <div>
+              <label for="f-end">End date <span class="hint">(optional)</span></label>
+              <input type="date" id="f-end" name="end">
+            </div>
+          </div>
+          <label for="f-loc">Location <span class="hint">(town and province, or Online)</span></label>
+          <input type="text" id="f-loc" name="location" required autocomplete="off">
+          <label for="f-desc">Description <span class="hint">(optional)</span></label>
+          <textarea id="f-desc" name="description"></textarea>
+          <label for="f-email">Contact email <span class="hint">(for staff follow-up, never published)</span></label>
+          <input type="email" id="f-email" name="email" required autocomplete="email">
+          <p class="form-err" id="form-err" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit" style="margin-top:1.3rem">Submit for review</button>
+          <p class="form-msg" id="form-msg" role="status" hidden>Added to the mock review queue with a Pending badge. In production, this submission would land in a staff approval queue inside the CMS: nothing publishes to the public calendar until CSA staff approve it. This demo page sends no data anywhere.</p>
+        </form>
+
+        <aside class="queue rv" aria-labelledby="q-h">
+          <h3 class="disp" id="q-h">Pending staff review</h3>
+          <p class="t-source" id="q-empty">The mock queue is empty. Submit the form and your event appears here with a Pending badge, exactly where CSA staff would pick it up.</p>
+          <div id="q-items" aria-live="polite"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="navy-band pad" aria-labelledby="how-h">
+    <div class="wrap">
+      <p class="t-eyebrow rv">In the production build</p>
+      <h2 class="disp t-display rv" id="how-h">How approval works.</h2>
+      <div class="steps">
+        <div class="step rv"><h3>Submit</h3><p>A member fills in the public form. The entry lands in a review queue, marked pending, visible only to staff.</p></div>
+        <div class="step rv"><h3>Staff review</h3><p>CSA staff check dates, wording and fit, edit if needed, then approve or decline. Nothing publishes on its own.</p></div>
+        <div class="step rv"><h3>Published</h3><p>Approved events appear in every calendar view at once, because all views read the same structured list.</p></div>
+      </div>
+      <p class="t-source rv" style="color:rgba(240,242,248,.6);margin-top:2rem">CSA staff can also add and edit events directly in the CMS at any time, without the public form. The form exists so members can contribute; the approval queue keeps staff in control, as the RFP specifies.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-legal">
+    <p>Canadian Simmental Association · #13, 4101 19th Street NE, Calgary AB T2E 7C4 · (403) 250-7979 · cansim@simmental.com</p>
+    <p>Concept by <a href="https://midnightspaceconsultancy.com">Midnight Space</a>, not affiliated with the CSA. <a href="credits.html">Credits</a></p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   One structured event list drives every view on this page.
+   All 47 entries are REAL, harvested from
+   simmental.com/simmentalcountry/events.html in July 2026.
+   ============================================================ */
+const EVENTS=[
+ {startDate:"2026-06-05",endDate:"2026-06-07",name:"Caribou Classic Jr Steer & Heifer Show",location:"Williams Lake, BC",prov:"BC"},
+ {startDate:"2026-06-12",endDate:"2026-06-13",name:"MSA Show - Lundar Fair",location:"Lundar, MB",prov:"MB"},
+ {startDate:"2026-07-02",endDate:"2026-07-05",name:"Quebec Junior Beef Show",location:"Ayer's Cliff, QC",prov:"QC"},
+ {startDate:"2026-07-05",endDate:"2026-07-05",name:"MB Simmental Summer Show",location:"Manitou, MB",prov:"MB"},
+ {startDate:"2026-07-17",endDate:"2026-07-19",name:"Saskatchewan Tiger Lily Classic",location:"Weyburn, SK",prov:"SK"},
+ {startDate:"2026-07-20",endDate:"2026-07-20",name:"Sask Simmental Association AGM",location:"Weyburn, SK",prov:"SK"},
+ {startDate:"2026-07-22",endDate:"2026-07-26",name:"YCSA National Classic",location:"Windsor, NS",prov:"NS"},
+ {startDate:"2026-07-23",endDate:"2026-07-26",name:"CSA Convention",location:"Annapolis Valley, NS",prov:"NS"},
+ {startDate:"2026-07-24",endDate:"2026-07-26",name:"Maple Ridge Pitt Meadows Country Fest",location:"Maple Ridge, BC",prov:"BC"},
+ {startDate:"2026-07-25",endDate:"2026-07-25",name:"CSA & FCSF AGM",location:"Annapolis Valley, NS",prov:"NS"},
+ {startDate:"2026-07-25",endDate:"2026-07-25",name:"CSA Banquet",location:"Annapolis Valley, NS",prov:"NS"},
+ {startDate:"2026-07-25",endDate:"2026-07-25",name:"FCSF Fundraising Auction",location:"Annapolis Valley, NS",prov:"NS"},
+ {startDate:"2026-07-30",endDate:"2026-08-02",name:"Ontario YCSA",location:"West Niagara Fairgrounds, ON",prov:"ON"},
+ {startDate:"2026-07-30",endDate:"2026-08-02",name:"AYSCA Wild Rose Classic",location:"Stettler, AB",prov:"AB"},
+ {startDate:"2026-07-30",endDate:"2026-08-02",name:"MBYR Round Up",location:"Neepawa, MB",prov:"MB"},
+ {startDate:"2026-08-05",endDate:"2026-08-09",name:"Dawson Creek Exhibition",location:"Dawson Creek, BC",prov:"BC"},
+ {startDate:"2026-08-08",endDate:"2026-08-08",name:"Manitoba Field Day & AGM",location:"Minnedosa, MB",prov:"MB"},
+ {startDate:"2026-08-14",endDate:"2026-08-16",name:"North Peace Fall Fair",location:"Fort St. John, BC",prov:"BC"},
+ {startDate:"2026-08-22",endDate:"2026-09-07",name:"Pacific National Exhibition",location:"Vancouver, BC",prov:"BC"},
+ {startDate:"2026-09-02",endDate:"2026-09-03",name:"Armstrong IPE",location:"Armstrong, BC",prov:"BC"},
+ {startDate:"2026-09-03",endDate:"2026-09-07",name:"Shawville Fair",location:"Shawville, QC",prov:"QC"},
+ {startDate:"2026-09-12",endDate:"2026-09-12",name:"24th Annual Ontario Autumn Simmental Classic",location:"Hanover, ON",prov:"ON"},
+ {startDate:"2026-09-24",endDate:"2026-09-27",name:"Carp Fair",location:"Carp, ON",prov:"ON"},
+ {startDate:"2026-09-25",endDate:"2026-09-27",name:"Classic Heritage Beef Show",location:"Windsor, NS",prov:"NS"},
+ {startDate:"2026-09-27",endDate:"2026-09-27",name:"BC Agricultural Expo",location:"Barriere, BC",prov:"BC"},
+ {startDate:"2026-09-30",endDate:"2026-09-30",name:"2026 Scholarship Application Deadline",location:"simmentalfoundation.com",prov:"Online"},
+ {startDate:"2026-10-04",endDate:"2026-10-04",name:"Olds Fall Classic",location:"Olds, AB",prov:"AB"},
+ {startDate:"2026-10-09",endDate:"2026-10-09",name:"Pasture Treasures Female Sale",location:"Rimbey, AB",prov:"AB"},
+ {startDate:"2026-10-12",endDate:"2026-10-12",name:"Balamore Farms Shoreline Female Sale",location:"Great Village, NS",prov:"NS"},
+ {startDate:"2026-10-16",endDate:"2026-10-17",name:"NB Beef Expo",location:"Sussex, NB",prov:"NB"},
+ {startDate:"2026-10-23",endDate:"2026-10-23",name:"Hillspride Fall Production Sale",location:"Havelock, QC",prov:"QC"},
+ {startDate:"2026-10-25",endDate:"2026-10-25",name:"Leahy Livestock Select Bull & Female Featuring Guest M&L Cattle Co.",location:"Indian River, ON",prov:"ON"},
+ {startDate:"2026-10-27",endDate:"2026-10-30",name:"Lloyd Stockade Roundup",location:"Lloydminster, SK",prov:"SK"},
+ {startDate:"2026-10-30",endDate:"2026-10-30",name:"Manitoba Ag Ex",location:"Brandon, MB",prov:"MB"},
+ {startDate:"2026-10-31",endDate:"2026-10-31",name:"Dudgeon Cattle Co & Guests Top Cut Bred Heifer Sale",location:"Hanover, ON",prov:"ON"},
+ {startDate:"2026-11-05",endDate:"2026-11-08",name:"Farmfair International",location:"Edmonton, AB",prov:"AB"},
+ {startDate:"2026-11-06",endDate:"2026-11-15",name:"Royal Winter Fair",location:"Toronto, ON",prov:"ON"},
+ {startDate:"2026-11-14",endDate:"2026-11-15",name:"The Enhancement Angus & Simmental Frozen Genetic Sale",location:"Online, DLMS",prov:"Online"},
+ {startDate:"2026-11-21",endDate:"2026-11-21",name:"Prime Bred Heifer & Cow Sale",location:"Hanover, ON",prov:"ON"},
+ {startDate:"2026-11-23",endDate:"2026-11-28",name:"Canadian Western Agribition",location:"Regina, SK",prov:"SK"},
+ {startDate:"2026-11-23",endDate:"2026-11-28",name:"National Simmental Show",location:"Regina, SK",prov:"SK"},
+ {startDate:"2026-12-08",endDate:"2026-12-08",name:"D&N Livestock Commercial Angus Bred Heifer Sale",location:"Peebles, SK",prov:"SK"},
+ {startDate:"2026-12-13",endDate:"2026-12-13",name:"Bonchuk Farms Female Production Sale",location:"Solsgirth, MB",prov:"MB"},
+ {startDate:"2026-12-14",endDate:"2026-12-14",name:"JP Cattle/Rocky Meadow Fall Bull & Commercial Female Sale",location:"McAuley, MB",prov:"MB"},
+ {startDate:"2026-12-21",endDate:"2026-12-21",name:"Opportunity Knocks Sale 7.0",location:"Lanigan, SK",prov:"SK"},
+ {startDate:"2026-12-22",endDate:"2026-12-22",name:"Mar Mac Farms Red Angus & Simmental Share the Herd Dispersal",location:"Brandon, MB",prov:"MB"},
+ {startDate:"2026-12-30",endDate:"2026-12-30",name:"Premier & Guests Falls View Production Sale",location:"Toronto, ON",prov:"ON"}
+];
+
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MFULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function pd(iso){const a=iso.split("-").map(Number);return{y:a[0],m:a[1],d:a[2]}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function escA(s){return esc(s).replace(/"/g,'&quot;')}
+function fmtRange(ev){
+  const s=pd(ev.startDate),e=pd(ev.endDate);
+  if(ev.startDate===ev.endDate)return MN[s.m-1]+" "+s.d;
+  if(s.m===e.m&&s.y===e.y)return MN[s.m-1]+" "+s.d+" to "+e.d;
+  return MN[s.m-1]+" "+s.d+" to "+MN[e.m-1]+" "+e.d;
+}
+
+/* ---------- state + elements ---------- */
+let view="list",gridMonth=7;
+const provSel=document.getElementById('prov'),searchIn=document.getElementById('q');
+const btnList=document.getElementById('v-list'),btnGrid=document.getElementById('v-grid');
+const listView=document.getElementById('list-view'),gridView=document.getElementById('grid-view');
+const calHolder=document.getElementById('cal-holder'),monthLabel=document.getElementById('cal-month');
+const prevBtn=document.getElementById('m-prev'),nextBtn=document.getElementById('m-next');
+const countEl=document.getElementById('count'),emptyEl=document.getElementById('empty');
+
+function filtered(){
+  const q=searchIn.value.trim().toLowerCase(),p=provSel.value;
+  return EVENTS
+    .filter(ev=>(p==="all"||ev.prov===p)&&(!q||(ev.name+" "+ev.location).toLowerCase().indexOf(q)>-1))
+    .slice().sort((a,b)=>a.startDate<b.startDate?-1:a.startDate>b.startDate?1:0);
+}
+
+/* ---------- list view ---------- */
+function renderList(list){
+  const byM=new Map();
+  list.forEach(ev=>{const m=pd(ev.startDate).m;if(!byM.has(m))byM.set(m,[]);byM.get(m).push(ev);});
+  let html="";
+  Array.from(byM.keys()).sort((a,b)=>a-b).forEach(m=>{
+    html+='<section class="month-group" aria-labelledby="mg'+m+'"><h3 class="disp" id="mg'+m+'">'+MFULL[m-1]+' 2026</h3><ul class="ev-list">';
+    byM.get(m).forEach(ev=>{
+      html+='<li class="ev"><p class="ev-date">'+esc(fmtRange(ev))+'</p><p class="ev-name">'+esc(ev.name)+'<span class="ev-loc">'+esc(ev.location)+'</span></p><p><span class="badge-prov">'+esc(ev.prov)+'</span></p></li>';
+    });
+    html+='</ul></section>';
+  });
+  listView.innerHTML=html;
+}
+
+/* ---------- month grid view ---------- */
+function renderGrid(list){
+  const y=2026,m=gridMonth;
+  const dim=new Date(y,m,0).getDate();
+  const first=new Date(y,m-1,1).getDay();
+  const mm=(m<10?"0":"")+m;
+  const mStart=y+"-"+mm+"-01";
+  const mEnd=y+"-"+mm+"-"+(dim<10?"0":"")+dim;
+  const inMonth=list.filter(ev=>ev.startDate<=mEnd&&ev.endDate>=mStart);
+  const startPills={},spans={};
+  inMonth.forEach(ev=>{
+    const s=pd(ev.startDate),e=pd(ev.endDate);
+    const startsThisMonth=(s.y===y&&s.m===m);
+    const anchor=startsThisMonth?s.d:1;
+    const last=(e.y===y&&e.m===m)?e.d:dim;
+    (startPills[anchor]=startPills[anchor]||[]).push({ev:ev,cont:!startsThisMonth});
+    for(let d=anchor+1;d<=last;d++)(spans[d]=spans[d]||[]).push(ev);
+  });
+  const DOW=[["Sun","Sunday"],["Mon","Monday"],["Tue","Tuesday"],["Wed","Wednesday"],["Thu","Thursday"],["Fri","Friday"],["Sat","Saturday"]];
+  let html='<table class="cal" aria-labelledby="cal-month"><caption class="vh">Events in '+MFULL[m-1]+' 2026. Multi-day events are labelled on their first day in this month and their remaining days are marked as continuing.</caption><thead><tr>';
+  DOW.forEach(d=>{html+='<th scope="col"><span aria-hidden="true">'+d[0]+'</span><span class="vh">'+d[1]+'</span></th>';});
+  html+='</tr></thead><tbody><tr>';
+  let cell=0;
+  for(let i=0;i<first;i++){html+='<td class="out"></td>';cell++;}
+  for(let d=1;d<=dim;d++){
+    if(cell===7){html+='</tr><tr>';cell=0;}
+    const pills=startPills[d]||[],sp=spans[d]||[];
+    html+='<td'+(sp.length?' class="spanday"':'')+'><span class="dnum">'+d+'</span>';
+    pills.forEach(p=>{
+      const ev=p.ev;
+      html+='<span class="pill'+(ev.prov==="Online"?' online':'')+'" title="'+escA(ev.name+', '+ev.location+', '+fmtRange(ev))+'">'+esc(ev.name)+(p.cont?' (cont.)':'')+'</span>';
+    });
+    if(sp.length)html+='<span class="vh">Continuing: '+sp.map(ev=>esc(ev.name)).join(', ')+'</span>';
+    html+='</td>';cell++;
+  }
+  while(cell<7){html+='<td class="out"></td>';cell++;}
+  html+='</tr></tbody></table>';
+  calHolder.innerHTML=html;
+  monthLabel.textContent=MFULL[m-1]+' 2026';
+  prevBtn.disabled=m<=6;
+  nextBtn.disabled=m>=12;
+  return inMonth.length;
+}
+
+/* ---------- refresh ---------- */
+function refresh(){
+  const list=filtered(),total=EVENTS.length;
+  const none=list.length===0;
+  emptyEl.hidden=!none;
+  if(view==="list"){
+    gridView.hidden=true;
+    listView.hidden=none;
+    renderList(list);
+    countEl.textContent=list.length+" of "+total+" events shown";
+  }else{
+    listView.hidden=true;
+    gridView.hidden=none;
+    const inM=renderGrid(list);
+    countEl.textContent=list.length+" of "+total+" events match, "+inM+" in "+MFULL[gridMonth-1]+" 2026";
+  }
+}
+function setView(v){
+  view=v;
+  btnList.setAttribute('aria-pressed',String(v==='list'));
+  btnGrid.setAttribute('aria-pressed',String(v==='grid'));
+  refresh();
+}
+btnList.addEventListener('click',()=>setView('list'));
+btnGrid.addEventListener('click',()=>setView('grid'));
+prevBtn.addEventListener('click',()=>{if(gridMonth>6){gridMonth--;refresh();}});
+nextBtn.addEventListener('click',()=>{if(gridMonth<12){gridMonth++;refresh();}});
+provSel.addEventListener('change',refresh);
+searchIn.addEventListener('input',refresh);
+document.getElementById('reset').addEventListener('click',()=>{
+  provSel.value="all";searchIn.value="";refresh();searchIn.focus();
+});
+refresh();
+
+/* ---------- submit-an-event mock (nothing is sent anywhere) ---------- */
+const evForm=document.getElementById('ev-form');
+const qItems=document.getElementById('q-items'),qEmpty=document.getElementById('q-empty');
+const fMsg=document.getElementById('form-msg'),fErr=document.getElementById('form-err');
+const FIELD_LABELS={'f-name':'the event name','f-start':'the start date','f-loc':'the location','f-email':'the contact email'};
+function clearInvalid(){
+  evForm.querySelectorAll('[aria-invalid]').forEach(el=>{
+    el.removeAttribute('aria-invalid');
+    el.removeAttribute('aria-describedby');
+  });
+}
+function markInvalid(el,msg){
+  fErr.textContent=msg;
+  fErr.hidden=false;
+  if(!el)return;
+  el.setAttribute('aria-invalid','true');
+  el.setAttribute('aria-describedby','form-err');
+  el.focus();
+}
+evForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  fErr.hidden=true;fMsg.hidden=true;
+  clearInvalid();
+  if(!evForm.checkValidity()){
+    const bad=evForm.querySelector(':invalid');
+    let msg;
+    if(bad&&bad.validity.typeMismatch){
+      msg="The contact email is not a valid email address. Please check it.";
+    }else{
+      msg="Please fill in "+((bad&&FIELD_LABELS[bad.id])||"the highlighted field")+".";
+    }
+    markInvalid(bad,msg);
+    return;
+  }
+  const name=document.getElementById('f-name').value.trim();
+  const sd=document.getElementById('f-start').value;
+  let ed=document.getElementById('f-end').value;
+  const loc=document.getElementById('f-loc').value.trim();
+  const desc=document.getElementById('f-desc').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  if(!ed)ed=sd;
+  if(ed<sd){
+    markInvalid(document.getElementById('f-end'),"The end date is before the start date. Please check the dates.");
+    return;
+  }
+  const dates=fmtRange({startDate:sd,endDate:ed})+", "+pd(sd).y;
+  const item=document.createElement('div');
+  item.className='q-item';
+  item.innerHTML='<span class="badge-pending">Pending</span><p class="q-name">'+esc(name)+'</p><p class="q-meta">'+esc(dates)+' · '+esc(loc)+'</p><p class="q-meta">Contact: '+esc(email)+'</p>'+(desc?'<p class="q-desc">'+esc(desc)+'</p>':'');
+  qEmpty.hidden=true;
+  qItems.prepend(item);
+  fMsg.hidden=false;
+  evForm.reset();
+});
+
+/* nav + reveals */
+const toggle=document.querySelector('.nav-toggle'),links=document.getElementById('nav-links');
+toggle.addEventListener('click',()=>{const o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(o));});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('motion');
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.rv').forEach((el,i)=>{io.observe(el);});
+  setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');}),400);
+}
+</script>
+</body>
+</html>

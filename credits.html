@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credits and Permissions · Canadian Simmental Association Concept</title>
+<meta name="description" content="Full source, licensing, and disclosure information for this unsolicited website-redesign concept: CSA materials, Wikimedia Commons photography, typefaces, and technology. Unaffiliated concept by Midnight Space.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L18 10 L24 7 L21 13 L29 14 L22 18 L26 25 L18 21 L16 29 L14 21 L6 25 L10 18 L3 14 L11 13 L8 7 L14 10 Z' fill='%23650f13'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#211a17; --ink-72:rgba(33,26,23,.76); --ink-56:rgba(33,26,23,.64);
+  --paper:#faf9f6; --mist:#f2ede6; --surface:#ffffff;
+  --maroon:#650f13; --maroon-deep:#4c0b0e; --red:#b72025;
+  --navy:#1c2753; --navy-ink:#f0f2f8; --navy-ink-70:rgba(240,242,248,.78);
+  --radius:999px; --container:1180px;
+  --ease:cubic-bezier(0.625,0.05,0,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Hanken Grotesk",-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--maroon);color:#fff}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.disp{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-0.015em;line-height:1.06}
+.t-hero{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:700}
+.t-display{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.t-lead{font-size:clamp(1.06rem,1.5vw,1.24rem);color:var(--ink-72);line-height:1.55}
+.t-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--maroon)}
+.t-source{font-size:.82rem;color:var(--ink-56);line-height:1.5}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:6px;transition:top .2s;text-decoration:none;font-weight:600}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:3px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.concept-note{background:var(--navy);color:var(--navy-ink-70);text-align:center;font-size:.8rem;padding:.45rem 1rem}
+.concept-note a{color:var(--navy-ink)}
+.nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,.92);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(33,26,23,.1)}
+.nav-inner{display:flex;align-items:center;gap:1.6rem;height:72px;max-width:var(--container);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.brand img{display:block;height:44px;width:auto}
+.nav-links{display:flex;gap:1.4rem;list-style:none}
+.nav-links>li{display:flex;align-items:center}
+.nav-links a{color:var(--ink-72);text-decoration:none;font-size:.94rem;font-weight:600;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
+.nav-links>li>a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--maroon)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius);text-decoration:none;font-weight:700;border:none;cursor:pointer;font-family:"Hanken Grotesk",sans-serif;transition:transform .18s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--maroon);color:#fff;padding:.7rem 1.5rem;font-size:.94rem}
+.btn-primary:hover{background:var(--maroon-deep)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:.5rem}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s var(--ease)}
+section{scroll-margin-top:88px}
+.pad{padding:5rem 0}
+.demo-note{display:inline-block;background:var(--mist);border-radius:8px;padding:.5rem .9rem;font-size:.8rem;color:var(--ink-56);margin-top:1.2rem}
+
+/* ---------- credits hero ---------- */
+.ahero{padding:3.6rem 0 2.6rem;text-align:center;background:linear-gradient(to bottom,rgba(101,15,19,.05),rgba(101,15,19,0) 70%)}
+.ahero h1{max-width:18ch;margin:1rem auto 0}
+.ahero .t-lead{max-width:36em;margin:1.2rem auto 0}
+
+/* ---------- credits layout ---------- */
+.sect-head{max-width:46em}
+.sect-head p{margin-top:.9rem;color:var(--ink-72)}
+.sect-head .t-display{margin-top:.6rem}
+.logo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.2rem}
+.logo-card{background:var(--surface);border:1px solid rgba(33,26,23,.13);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:.9rem;text-align:center}
+.logo-card img{display:block;height:72px;width:auto;max-width:100%;object-fit:contain}
+.logo-card figcaption{font-size:.86rem;color:var(--ink-72);font-weight:600}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:1.6rem}
+.photo-card{background:var(--surface);border:1px solid rgba(33,26,23,.13);border-radius:14px;overflow:hidden}
+.photo-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo-card figcaption{padding:.9rem 1.1rem;font-size:.82rem;color:var(--ink-56);line-height:1.5}
+.photo-card figcaption b{display:block;color:var(--ink);font-size:.88rem;margin-bottom:.15rem}
+.commons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.2rem}
+.commons-card{background:var(--surface);border:1px solid rgba(33,26,23,.13);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.commons-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.commons-body{padding:1.1rem 1.2rem 1.3rem}
+.commons-body h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.05rem;line-height:1.3;margin-bottom:.6rem;overflow-wrap:anywhere}
+.commons-body dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .7rem;font-size:.86rem}
+.commons-body dt{font-weight:700;color:var(--ink-56)}
+.commons-body dd{color:var(--ink-72);overflow-wrap:anywhere}
+.commons-body a{color:var(--maroon)}
+.tech-list{list-style:none;margin-top:2.2rem;display:grid;gap:0;border:1px solid rgba(33,26,23,.13);border-radius:14px;background:var(--surface);overflow:hidden}
+.tech-list li{display:grid;grid-template-columns:220px 1fr;gap:1rem;padding:1.1rem 1.4rem;border-bottom:1px solid rgba(33,26,23,.09);font-size:.95rem}
+.tech-list li:last-child{border-bottom:none}
+.tech-list b{color:var(--ink)}
+.tech-list span{color:var(--ink-72)}
+.tech-list a{color:var(--maroon)}
+.navy-band{background:var(--navy);color:var(--navy-ink)}
+.navy-band .t-eyebrow{color:#aebadf}
+.navy-band h2{color:#fff}
+.navy-band p{color:var(--navy-ink-70)}
+.navy-band a{color:#c9d4f5}
+.about-inner{max-width:46em}
+.about-inner p{margin-top:1.1rem}
+.about-inner .btn-row{margin-top:1.8rem;display:flex;gap:.9rem;flex-wrap:wrap}
+.btn-ghost{background:none;color:#fff;border:1.5px solid rgba(240,242,248,.4);padding:.65rem 1.45rem;font-size:.94rem}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.navy-band .btn-primary{background:#fff;color:var(--navy)}
+.navy-band .btn-primary:hover{background:var(--navy-ink)}
+.footer{background:var(--navy);color:var(--navy-ink-70);padding:3.5rem 0 2.5rem}
+.footer a{color:var(--navy-ink-70)}
+.footer a:hover{color:var(--navy-ink)}
+.footer-legal{max-width:var(--container);margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.8rem;color:rgba(240,242,248,.55)}
+.footer-legal a{color:rgba(240,242,248,.55)}
+.rv{opacity:1}
+.motion .rv{opacity:0;transform:translateY(24px)}
+.motion .rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+@media (max-width:960px){
+  .nav-links{position:absolute;top:72px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;padding:1.2rem 24px 2rem;border-bottom:1px solid rgba(33,26,23,.1);display:none;max-height:calc(100vh - 72px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links>li{display:block}
+  .nav-links>li>a{display:block;padding:.9rem 0;font-size:1.15rem;font-weight:700;color:var(--ink)}
+  .nav-toggle{display:block}
+  .nav-inner{gap:.9rem;padding:0 16px}
+  .brand img{height:36px}
+  .nav .btn-primary{padding:.6rem 1.05rem;font-size:.85rem}
+  .pad{padding:3.6rem 0}
+  .logo-row,.photo-grid,.commons-grid{grid-template-columns:1fr 1fr}
+  .tech-list li{grid-template-columns:1fr;gap:.15rem}
+}
+@media (max-width:560px){
+  .logo-row,.photo-grid,.commons-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion .rv{opacity:1;transform:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<p class="concept-note">Website-redesign concept by Midnight Space, not affiliated with or endorsed by the Canadian Simmental Association · <a href="credits.html">Credits</a></p>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Canadian Simmental Association, home">
+      <img src="images/csa-logo.png" alt="Canadian Simmental Association" width="120" height="44">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="assistant.html">Assistant</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="associations.html">Associations</a></li>
+        <li><a href="ycsa.html">YCSA</a></li>
+        <li><a href="videos.html">Videos</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="http://bmmi.cgenregistry.ca/csa/Animal_Search.aspx" target="_blank" rel="noopener">Herdbook search</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="ahero" aria-labelledby="ch">
+    <div class="wrap">
+      <p class="t-eyebrow rv">Credits and permissions</p>
+      <h1 class="disp t-hero rv" id="ch">Where everything comes from.</h1>
+      <p class="t-lead rv">This concept uses only real CSA content and properly licensed imagery. Every logo, photograph, fact, and typeface on these pages is accounted for below.</p>
+    </div>
+  </section>
+
+  <section class="pad" aria-labelledby="csa-h" style="padding-top:2.5rem">
+    <div class="wrap">
+      <div class="sect-head">
+        <p class="t-eyebrow rv">Logos and photographs</p>
+        <h2 class="disp t-display rv" id="csa-h">CSA materials</h2>
+        <p class="rv">The logos of the Canadian Simmental Association, the Young Canadian Simmental Association, and the Friends of Canadian Simmental Foundation, together with the three photographs below, are © Canadian Simmental Association. They were taken from simmental.com solely to illustrate this unsolicited redesign concept, and they will be removed immediately on request.</p>
+        <p class="rv">Facts and text throughout this concept are drawn from pages on simmental.com and from the CSA's Website Redesign RFP (July 2026). Nothing has been invented.</p>
+      </div>
+      <div class="logo-row">
+        <figure class="logo-card rv"><img src="images/csa-logo.png" alt="Canadian Simmental Association logo: maroon leaf with navy wordmark"><figcaption>Canadian Simmental Association</figcaption></figure>
+        <figure class="logo-card rv"><img src="images/ycsa-logo.png" alt="Young Canadian Simmental Association logo"><figcaption>Young Canadian Simmental Association</figcaption></figure>
+        <figure class="logo-card rv"><img src="images/fcsf-logo.png" alt="Friends of Canadian Simmental Foundation logo"><figcaption>Friends of Canadian Simmental Foundation</figcaption></figure>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card rv">
+          <img src="images/csa-hero.jpg" alt="Simmental cow with her calf in a pasture, from the simmental.com homepage banner" loading="lazy" width="1600" height="1200">
+          <figcaption><b>csa-hero.jpg</b>Photography © Canadian Simmental Association, from simmental.com. Used on the concept homepage.</figcaption>
+        </figure>
+        <figure class="photo-card rv">
+          <img src="images/csa-pasture.jpg" alt="Simmental cattle grazing on pasture, from the simmental.com homepage banner" loading="lazy" width="600" height="450">
+          <figcaption><b>csa-pasture.jpg</b>Photography © Canadian Simmental Association, from simmental.com.</figcaption>
+        </figure>
+        <figure class="photo-card rv">
+          <img src="images/csa-band.jpg" alt="Simmental cattle showing the breed's white band over the shoulders, from the simmental.com homepage banner" loading="lazy" width="1600" height="1411">
+          <figcaption><b>csa-band.jpg</b>Photography © Canadian Simmental Association, from simmental.com.</figcaption>
+        </figure>
+      </div>
+      <p class="demo-note rv">Removal requests: email jblancoapodaca@gmail.com and the material comes down the same day.</p>
+    </div>
+  </section>
+
+  <section class="pad" aria-labelledby="wm-h" style="background:var(--mist)">
+    <div class="wrap">
+      <div class="sect-head">
+        <p class="t-eyebrow rv">Licensed imagery</p>
+        <h2 class="disp t-display rv" id="wm-h">Wikimedia Commons photography</h2>
+        <p class="rv">Three photographs in this concept come from Wikimedia Commons under Creative Commons licenses. Each is credited here with its file, author, and license, and linked to its Commons file page.</p>
+      </div>
+      <div class="commons-grid">
+        <figure class="commons-card rv">
+          <img src="images/mk-bull.jpg" alt="A Simmental bull standing in a field" loading="lazy" width="800" height="600">
+          <div class="commons-body">
+            <h3>mk-bull.jpg</h3>
+            <dl>
+              <dt>File</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Simmental_Bull.jpg" target="_blank" rel="noopener">Simmental Bull.jpg</a></dd>
+              <dt>Author</dt><dd>Daveleicuk</dd>
+              <dt>License</dt><dd><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></dd>
+            </dl>
+          </div>
+        </figure>
+        <figure class="commons-card rv">
+          <img src="images/mk-quebec.jpg" alt="Simmental cattle in a field in Magog, Quebec" loading="lazy" width="800" height="600">
+          <div class="commons-body">
+            <h3>mk-quebec.jpg</h3>
+            <dl>
+              <dt>File</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Simmental_cattle_in_a_field_in_Magog,_Quebec.jpg" target="_blank" rel="noopener">Simmental cattle in a field in Magog, Quebec</a></dd>
+              <dt>Author</dt><dd>Hayden Soloviev</dd>
+              <dt>License</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></dd>
+            </dl>
+          </div>
+        </figure>
+        <figure class="commons-card rv">
+          <img src="images/mk-pair.jpg" alt="A Fleckvieh cow with her calf" loading="lazy" width="800" height="600">
+          <div class="commons-body">
+            <h3>mk-pair.jpg</h3>
+            <dl>
+              <dt>File</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Fleckvieh-Mutterkuh_mit_Kalb_4.JPG" target="_blank" rel="noopener">Fleckvieh-Mutterkuh mit Kalb 4.JPG</a></dd>
+              <dt>Author</dt><dd>Wald1siedel</dd>
+              <dt>License</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></dd>
+            </dl>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" aria-labelledby="tech-h">
+    <div class="wrap">
+      <div class="sect-head">
+        <p class="t-eyebrow rv">Stack</p>
+        <h2 class="disp t-display rv" id="tech-h">Type and technology</h2>
+      </div>
+      <ul class="tech-list rv">
+        <li><b>Display typeface</b><span><a href="https://fonts.google.com/specimen/Source+Serif+4" target="_blank" rel="noopener">Source Serif 4</a>, served via Google Fonts.</span></li>
+        <li><b>Body typeface</b><span><a href="https://fonts.google.com/specimen/Hanken+Grotesk" target="_blank" rel="noopener">Hanken Grotesk</a>, served via Google Fonts.</span></li>
+        <li><b>Animation</b><span><a href="https://gsap.com/" target="_blank" rel="noopener">GSAP</a> with ScrollTrigger, used on pages with scroll-driven motion.</span></li>
+        <li><b>Homepage hero</b><span>The <a href="https://www.npmjs.com/package/shaders" target="_blank" rel="noopener">shaders</a> WebGL package renders the homepage hero.</span></li>
+        <li><b>Tracking</b><span>None. This concept runs no analytics, no tracking scripts, and sets no cookies.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="navy-band pad" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="about-inner">
+        <p class="t-eyebrow rv">Disclosure</p>
+        <h2 class="disp t-display rv" id="about-h">About this concept</h2>
+        <p class="rv">These pages were built by Midnight Space as an unsolicited concept accompanying its proposal for the Canadian Simmental Association's website redesign RFP. Midnight Space is not affiliated with or endorsed by the CSA.</p>
+        <p class="rv">Questions, corrections, or removal requests: <a href="mailto:jblancoapodaca@gmail.com">jblancoapodaca@gmail.com</a>.</p>
+        <div class="btn-row rv">
+          <a class="btn btn-primary" href="https://midnightspaceconsultancy.com" target="_blank" rel="noopener">Visit Midnight Space</a>
+          <a class="btn btn-ghost" href="index.html">Back to the concept</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-legal">
+    <p>Canadian Simmental Association · #13, 4101 19th Street NE, Calgary AB T2E 7C4 · (403) 250-7979 · cansim@simmental.com</p>
+    <p>Concept by <a href="https://midnightspaceconsultancy.com">Midnight Space</a>, not affiliated with the CSA. <a href="credits.html" aria-current="page">Credits</a></p>
+  </div>
+</footer>
+
+<script>
+/* nav + reveals */
+const toggle=document.querySelector('.nav-toggle'),links=document.getElementById('nav-links');
+toggle.addEventListener('click',()=>{const o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(o));});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('motion');
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.rv').forEach((el,i)=>{io.observe(el);});
+  setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');}),400);
+}
+</script>
+</body>
+</html>

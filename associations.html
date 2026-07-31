@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Provincial Associations · Canadian Simmental Association Concept</title>
+<meta name="description" content="Concept page: each of the seven provincial Simmental associations gets its own managed sub-section, plus a Friends of Canadian Simmental Foundation section. Unaffiliated concept by Midnight Space.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L18 10 L24 7 L21 13 L29 14 L22 18 L26 25 L18 21 L16 29 L14 21 L6 25 L10 18 L3 14 L11 13 L8 7 L14 10 Z' fill='%23650f13'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#211a17; --ink-72:rgba(33,26,23,.76); --ink-56:rgba(33,26,23,.64);
+  --paper:#faf9f6; --mist:#f2ede6; --surface:#ffffff;
+  --maroon:#650f13; --maroon-deep:#4c0b0e; --red:#b72025;
+  --navy:#1c2753; --navy-ink:#f0f2f8; --navy-ink-70:rgba(240,242,248,.78);
+  --radius:999px; --container:1180px;
+  --ease:cubic-bezier(0.625,0.05,0,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Hanken Grotesk",-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--maroon);color:#fff}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.disp{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-0.015em;line-height:1.06}
+.t-hero{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:700}
+.t-display{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.t-lead{font-size:clamp(1.06rem,1.5vw,1.24rem);color:var(--ink-72);line-height:1.55}
+.t-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--maroon)}
+.t-source{font-size:.82rem;color:var(--ink-56);line-height:1.5}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:6px;transition:top .2s;text-decoration:none;font-weight:600}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:3px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.concept-note{background:var(--navy);color:var(--navy-ink-70);text-align:center;font-size:.8rem;padding:.45rem 1rem}
+.concept-note a{color:var(--navy-ink)}
+.nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,.92);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(33,26,23,.1)}
+.nav-inner{display:flex;align-items:center;gap:1.6rem;height:72px;max-width:var(--container);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.brand img{display:block;height:44px;width:auto}
+.nav-links{display:flex;gap:1.4rem;list-style:none}
+.nav-links>li{display:flex;align-items:center}
+.nav-links a{color:var(--ink-72);text-decoration:none;font-size:.94rem;font-weight:600;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
+.nav-links>li>a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--maroon)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius);text-decoration:none;font-weight:700;border:none;cursor:pointer;font-family:"Hanken Grotesk",sans-serif;transition:transform .18s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--maroon);color:#fff;padding:.7rem 1.5rem;font-size:.94rem}
+.btn-primary:hover{background:var(--maroon-deep)}
+.btn-ghost{background:transparent;color:var(--maroon);padding:.62rem 1.4rem;font-size:.94rem;border:1.5px solid rgba(101,15,19,.4)}
+.btn-ghost:hover{background:var(--maroon);color:#fff}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:.5rem}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s var(--ease)}
+section{scroll-margin-top:88px}
+.pad{padding:5rem 0}
+.demo-note{display:inline-block;background:var(--mist);border-radius:8px;padding:.5rem .9rem;font-size:.8rem;color:var(--ink-56);margin-top:1.2rem}
+
+/* ---------- page hero ---------- */
+.ahero{padding:3.6rem 0 2.6rem;text-align:center;background:linear-gradient(to bottom,rgba(101,15,19,.05),rgba(101,15,19,0) 70%)}
+.ahero h1{max-width:18ch;margin:1rem auto 0}
+.ahero .t-lead{max-width:38em;margin:1.2rem auto 0}
+.ahero .t-source{max-width:46em;margin:1rem auto 0}
+
+/* ---------- association tabs ---------- */
+.tabs-shell{max-width:var(--container);margin:0 auto;padding:0 24px}
+.tablist{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.tab{font:inherit;font-size:.88rem;font-weight:600;color:var(--maroon);background:var(--surface);border:1px solid rgba(101,15,19,.35);border-radius:var(--radius);padding:.5rem 1.05rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tab:hover{background:rgba(101,15,19,.08)}
+.tab[aria-selected="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.panel{background:var(--surface);border:1px solid rgba(33,26,23,.14);border-radius:18px;box-shadow:0 8px 30px rgba(33,26,23,.07);margin-top:1.6rem;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+.panel[hidden]{display:none}
+.serves{font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--maroon)}
+.acard h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.45rem;line-height:1.15;margin-top:.45rem}
+.kv{margin-top:1.2rem;display:grid;grid-template-columns:max-content 1fr;gap:.6rem 1.2rem;font-size:.95rem}
+.kv dt{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-56);padding-top:.18rem}
+.kv dd{color:var(--ink)}
+.kv a{color:var(--maroon)}
+.panel-note{margin-top:1.1rem}
+.doc-h{font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-56);margin-bottom:.85rem}
+.doc-slots{list-style:none;display:grid;gap:.8rem}
+.doc-slot{border:1.5px dashed rgba(33,26,23,.32);border-radius:12px;padding:.95rem 1.1rem;display:flex;align-items:center;gap:.95rem;background:var(--paper)}
+.doc-ico{width:36px;height:36px;border-radius:9px;background:var(--mist);display:grid;place-items:center;color:var(--maroon);flex:none}
+.doc-slot b{display:block;font-size:.95rem}
+.doc-slot .hint{display:block;font-size:.8rem;color:var(--ink-56)}
+.tabs-foot{text-align:center;max-width:48em;margin:1.6rem auto 0;padding:0 24px}
+
+/* ---------- navy story band ---------- */
+.navy-band{background:var(--navy);color:var(--navy-ink)}
+.navy-band .t-eyebrow{color:#aebadf}
+.navy-band h2{color:#fff}
+.navy-band p{color:var(--navy-ink-70)}
+.gov{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.gov-img{width:100%;height:auto;border-radius:14px;display:block}
+.models{display:grid;gap:1.2rem;margin-top:2rem}
+.model{background:rgba(255,255,255,.05);border:1px solid rgba(240,242,248,.18);border-radius:14px;padding:1.3rem 1.4rem}
+.model h3{color:#fff;font-size:1.02rem;font-weight:700;font-family:"Hanken Grotesk",sans-serif;margin-bottom:.35rem}
+.model p{font-size:.9rem}
+
+/* ---------- foundation ---------- */
+.fnd{display:grid;grid-template-columns:300px 1fr;gap:3rem;align-items:start}
+.fnd-logo{background:var(--surface);border:1px solid rgba(33,26,23,.13);border-radius:14px;padding:1.8rem;display:grid;place-items:center}
+.fnd-logo img{max-width:100%;height:auto;display:block}
+.fnd-body p{margin-top:1rem;color:var(--ink-72)}
+.fnd-body p:first-of-type{margin-top:1.2rem}
+.fnd-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+
+.footer{background:var(--navy);color:var(--navy-ink-70);padding:3.5rem 0 2.5rem}
+.footer a{color:var(--navy-ink-70)}
+.footer a:hover{color:var(--navy-ink)}
+.footer-legal{max-width:var(--container);margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.8rem;color:rgba(240,242,248,.55)}
+.footer-legal a{color:rgba(240,242,248,.55)}
+.rv{opacity:1}
+.motion .rv{opacity:0;transform:translateY(24px)}
+.motion .rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+@media (max-width:960px){
+  .nav-links{position:absolute;top:72px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;padding:1.2rem 24px 2rem;border-bottom:1px solid rgba(33,26,23,.1);display:none;max-height:calc(100vh - 72px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links>li{display:block}
+  .nav-links>li>a{display:block;padding:.9rem 0;font-size:1.15rem;font-weight:700;color:var(--ink)}
+  .nav-toggle{display:block}
+  .nav-inner{gap:.9rem;padding:0 16px}
+  .brand img{height:36px}
+  .nav .btn-primary{padding:.6rem 1.05rem;font-size:.85rem}
+  .pad{padding:3.6rem 0}
+  .panel{grid-template-columns:1fr;padding:1.5rem}
+  .gov{grid-template-columns:1fr}
+  .fnd{grid-template-columns:1fr}
+  .fnd-logo{max-width:320px}
+}
+@media (max-width:560px){
+  .kv{grid-template-columns:1fr;gap:.15rem}
+  .kv dt{padding-top:.6rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion .rv{opacity:1;transform:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<p class="concept-note">Website-redesign concept by Midnight Space, not affiliated with or endorsed by the Canadian Simmental Association · <a href="credits.html">Credits</a></p>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Canadian Simmental Association, home">
+      <img src="images/csa-logo.png" alt="Canadian Simmental Association" width="120" height="44">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="assistant.html">Assistant</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="associations.html" aria-current="page">Associations</a></li>
+        <li><a href="ycsa.html">YCSA</a></li>
+        <li><a href="videos.html">Videos</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="http://bmmi.cgenregistry.ca/csa/Animal_Search.aspx" target="_blank" rel="noopener">Herdbook search</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="ahero" aria-labelledby="ah">
+    <div class="wrap">
+      <p class="t-eyebrow rv">Seven associations, one pattern</p>
+      <h1 class="disp t-hero rv" id="ah">Every province, its own front door.</h1>
+      <p class="t-lead rv">Each provincial association gets its own managed section: contacts, documents, news. Adding an eighth association, or retiring one, is a content change, not a rebuild.</p>
+      <p class="t-source rv">RFP 2.4.2 asks for a sub-section per provincial association. RFP 2.4.7 asks for a Foundation section; it is further down this page.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="dir-h">
+    <h2 class="vh" id="dir-h">Provincial association directory</h2>
+    <div class="tabs-shell rv">
+      <div class="tablist" role="tablist" aria-label="Provincial associations" id="assoc-tabs"></div>
+      <div id="assoc-panels"></div>
+    </div>
+    <p class="t-source tabs-foot rv">Officer names, locations, and emails are real, from the CSA's Provincial Contacts page, July 2026. This page renders from a seven-entry data model in its own code: adding or removing an association is one entry, and the page adapts. Arrow keys move between tabs.</p>
+  </section>
+
+  <section class="navy-band pad" aria-labelledby="gov-h" style="margin-top:4rem">
+    <div class="wrap gov">
+      <div>
+        <p class="t-eyebrow rv">Two management models, both supported</p>
+        <h2 class="disp t-display rv" id="gov-h">Who edits what.</h2>
+        <p class="rv" style="margin-top:1rem;max-width:44em">The RFP leaves open how these sections are maintained. Both answers work in the platform we recommend, and the choice can be made later, per association.</p>
+        <div class="models">
+          <div class="model rv">
+            <h3>Model one: CSA staff manage every section</h3>
+            <p>All seven association sections are edited centrally by CSA staff. Associations send updates in, staff publish them. One set of logins, one point of review.</p>
+          </div>
+          <div class="model rv">
+            <h3>Model two: each association manages its own</h3>
+            <p>An association gets a scoped CMS login that can touch only its own section: its contacts, its documents, its news. It cannot see or edit any other part of the site.</p>
+          </div>
+        </div>
+        <p class="t-source rv" style="color:rgba(240,242,248,.6);margin-top:1.6rem">The choice is not global and not permanent. Alberta could self-manage while Quebec stays staff-managed, and any association can switch models without touching the rest of the site.</p>
+      </div>
+      <div class="rv">
+        <img class="gov-img" src="images/csa-pasture.jpg" alt="Simmental cattle grazing on open pasture" width="600" height="450" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="foundation" aria-labelledby="fnd-h">
+    <div class="wrap fnd">
+      <div class="fnd-logo rv">
+        <img src="images/fcsf-logo.png" alt="Friends of Canadian Simmental Foundation logo" loading="lazy">
+      </div>
+      <div class="fnd-body">
+        <p class="t-eyebrow rv">A separate organization, its own section</p>
+        <h2 class="disp t-display rv" id="fnd-h">Friends of Canadian Simmental Foundation.</h2>
+        <p class="rv">The Foundation is a separate organization supporting the breed and its community. In this concept it gets its own managed section, as RFP 2.4.7 requests, built on the same section pattern as the provincial associations above.</p>
+        <p class="rv">It administers scholarship and grant programs with the CSA, including the FCSF Scholarship, the Dr. Allan A. Dixon Memorial Scholarship, and the Trevor Vance Memorial Scholarship; the 2026 scholarship application deadline is September 30. It also runs an annual fundraising auction, held July 25, 2026 in the Annapolis Valley, NS.</p>
+        <p class="rv">The RFP keeps online donations out of scope for this build. Nothing in the platform precludes adding them later: a donation page would slot into this section without restructuring anything.</p>
+        <div class="fnd-actions rv">
+          <a class="btn btn-primary" href="http://www.simmentalfoundation.com/" target="_blank" rel="noopener">simmentalfoundation.com</a>
+          <a class="btn btn-ghost" href="http://www.simmentalfoundation.com/scholarships.html" target="_blank" rel="noopener">Scholarship details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-legal">
+    <p>Canadian Simmental Association · #13, 4101 19th Street NE, Calgary AB T2E 7C4 · (403) 250-7979 · cansim@simmental.com</p>
+    <p>Concept by <a href="https://midnightspaceconsultancy.com">Midnight Space</a>, not affiliated with the CSA. <a href="credits.html">Credits</a></p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Provincial association data model. All officers, emails, and
+   websites are REAL, from simmental.com/provincial-contacts.html
+   (harvested July 2026). null means the current CSA site lists
+   none; nothing is invented. Adding an association here is the
+   whole job: the tabs and panels render from this array.
+   ============================================================ */
+const ASSOCIATIONS=[
+ {id:"bc",tab:"British Columbia",name:"The Simmental Association of British Columbia",serves:"Serves British Columbia",
+  president:"Chet Jans",presLoc:"Groundbirch, BC",presPhone:"(250) 780-2141",presPhoneHref:"+12507802141",presEmail:"chet@fallentimberfarms.com",
+  vp:"Leanna Mitchell",secRole:"Secretary",secretary:"Jamie Jans",
+  email:"simmentalbc@gmail.com",website:null,note:null},
+ {id:"ab",tab:"Alberta",name:"Alberta Simmental Association",serves:"Serves Alberta",
+  president:"Stefon Beechinor",presLoc:"Bentley, AB",presPhone:null,presPhoneHref:null,presEmail:null,
+  vp:null,secRole:"Secretary",secretary:"Katie Deeg",
+  email:"albertasimmental@gmail.com",website:"www.albertasimmental.com",note:null},
+ {id:"sk",tab:"Saskatchewan",name:"Saskatchewan Simmental Association",serves:"Serves Saskatchewan",
+  president:"Blaine Barnett",presLoc:"Moose Jaw, SK",presPhone:null,presPhoneHref:null,presEmail:null,
+  vp:null,secRole:"Secretary-Treasurer",secretary:"Carolyn McCormack",
+  email:"sasksimmental@yourlink.ca",website:"www.sasksimmental.com",note:null},
+ {id:"mb",tab:"Manitoba",name:"Manitoba Simmental Association",serves:"Serves Manitoba",
+  president:"Brooke Canart",presLoc:"McAuley, MB",presPhone:null,presPhoneHref:null,presEmail:null,
+  vp:null,secRole:"Secretary-Treasurer",secretary:"Sandra Brigden",
+  email:"sandra.mbsimmental@gmail.com",website:"www.mbsimmental.com",note:null},
+ {id:"on",tab:"Ontario",name:"Ontario Simmental Association",serves:"Serves Ontario",
+  president:"Dylan Foley",presLoc:"Kanata, ON",presPhone:null,presPhoneHref:null,presEmail:null,
+  vp:null,secRole:"Secretary",secretary:"Andrea Stillman",
+  email:null,website:"www.ontariosimmentalassociation.com",
+  note:"The current CSA site lists no contact email for this association, so this card shows none."},
+ {id:"qc",tab:"Quebec",name:"Quebec Simmental Association",serves:"Serves Quebec",
+  president:"Stacy Young",presLoc:"Brome, QC",presPhone:null,presPhoneHref:null,presEmail:null,
+  vp:null,secRole:"Secretary",secretary:"Kalie Dufault",
+  email:"asq-qsa@outlook.com",website:null,
+  note:"The current CSA site lists no public website for this association, so this card links none."},
+ {id:"mar",tab:"Maritime",name:"Maritime Simmental Association",serves:"Serves the Maritime provinces",
+  president:"Wade Loane",presLoc:"Montague, PEI",presPhone:null,presPhoneHref:null,presEmail:null,
+  vp:null,secRole:"Secretary",secretary:"Ella Lentz",
+  email:null,website:"www.maritimesimmentalassociation.com",
+  note:"The current CSA site lists no contact email for this association, so this card shows none."}
+];
+
+const DOC_SLOTS=[
+ {label:"Newsletters",hint:"This association's newsletter PDFs, newest first"},
+ {label:"Meeting minutes",hint:"AGM and board meeting minutes"},
+ {label:"Bylaws and forms",hint:"Governing documents and printable forms"}
+];
+const DOC_SVG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
+
+function panelHTML(a){
+  let pres=a.president+', '+a.presLoc;
+  if(a.presPhone||a.presEmail){
+    const bits=[];
+    if(a.presPhone)bits.push('<a href="tel:'+a.presPhoneHref+'">'+a.presPhone+'</a>');
+    if(a.presEmail)bits.push('<a href="mailto:'+a.presEmail+'">'+a.presEmail+'</a>');
+    pres+='<br>'+bits.join(' · ');
+  }
+  let rows='<dt>President</dt><dd>'+pres+'</dd>';
+  if(a.vp)rows+='<dt>Vice-President</dt><dd>'+a.vp+'</dd>';
+  rows+='<dt>'+a.secRole+'</dt><dd>'+a.secretary+'</dd>';
+  if(a.email)rows+='<dt>Email</dt><dd><a href="mailto:'+a.email+'">'+a.email+'</a></dd>';
+  if(a.website)rows+='<dt>Website</dt><dd><a href="http://'+a.website+'" target="_blank" rel="noopener">'+a.website+'</a></dd>';
+  const note=a.note?'<p class="t-source panel-note">'+a.note+'</p>':'';
+  const slots=DOC_SLOTS.map(s=>'<li class="doc-slot"><span class="doc-ico">'+DOC_SVG+'</span><span><b>'+s.label+'</b><span class="hint">'+s.hint+' · empty in this concept</span></span></li>').join('');
+  return '<div class="acard"><p class="serves">'+a.serves+'</p><h3>'+a.name+'</h3><dl class="kv">'+rows+'</dl>'+note+'</div>'+
+         '<div><h4 class="doc-h">Document areas</h4><ul class="doc-slots">'+slots+'</ul>'+
+         '<p class="demo-note">Concept demo: each association\'s documents live here, managed independently. Uploads are disabled in this preview; in production this is a drag-and-drop upload area for whoever manages this section.</p></div>';
+}
+
+const tablist=document.getElementById('assoc-tabs');
+const panelsWrap=document.getElementById('assoc-panels');
+ASSOCIATIONS.forEach((a,i)=>{
+  const tab=document.createElement('button');
+  tab.type='button';
+  tab.className='tab';
+  tab.id='tab-'+a.id;
+  tab.setAttribute('role','tab');
+  tab.setAttribute('aria-selected',i===0?'true':'false');
+  tab.setAttribute('aria-controls','panel-'+a.id);
+  tab.tabIndex=i===0?0:-1;
+  tab.textContent=a.tab;
+  tablist.appendChild(tab);
+  const panel=document.createElement('div');
+  panel.className='panel';
+  panel.id='panel-'+a.id;
+  panel.setAttribute('role','tabpanel');
+  panel.setAttribute('aria-labelledby','tab-'+a.id);
+  panel.tabIndex=0;
+  if(i!==0)panel.hidden=true;
+  panel.innerHTML=panelHTML(a);
+  panelsWrap.appendChild(panel);
+});
+const tabs=[...tablist.querySelectorAll('[role="tab"]')];
+function selectTab(i,focus){
+  tabs.forEach((t,j)=>{
+    const sel=j===i;
+    t.setAttribute('aria-selected',String(sel));
+    t.tabIndex=sel?0:-1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden=!sel;
+  });
+  if(focus)tabs[i].focus();
+}
+tablist.addEventListener('click',e=>{
+  const t=e.target.closest('[role="tab"]');
+  if(t)selectTab(tabs.indexOf(t),true);
+});
+tablist.addEventListener('keydown',e=>{
+  const cur=tabs.indexOf(document.activeElement);
+  if(cur===-1)return;
+  let next=null;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')next=(cur+1)%tabs.length;
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp')next=(cur-1+tabs.length)%tabs.length;
+  else if(e.key==='Home')next=0;
+  else if(e.key==='End')next=tabs.length-1;
+  if(next!==null){e.preventDefault();selectTab(next,true);}
+});
+
+/* nav + reveals */
+const toggle=document.querySelector('.nav-toggle'),links=document.getElementById('nav-links');
+toggle.addEventListener('click',()=>{const o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(o));});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('motion');
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.rv').forEach((el,i)=>{io.observe(el);});
+  setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');}),400);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>International Marketplace · Canadian Simmental Association Concept</title>
+<meta name="description" content="Concept preview of an international marketplace for the Canadian Simmental Association: members submit listings, staff approve them, and buyers worldwide browse without an account. Unaffiliated concept by Midnight Space.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L18 10 L24 7 L21 13 L29 14 L22 18 L26 25 L18 21 L16 29 L14 21 L6 25 L10 18 L3 14 L11 13 L8 7 L14 10 Z' fill='%23650f13'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#211a17; --ink-72:rgba(33,26,23,.76); --ink-56:rgba(33,26,23,.64);
+  --paper:#faf9f6; --mist:#f2ede6; --surface:#ffffff;
+  --maroon:#650f13; --maroon-deep:#4c0b0e; --red:#b72025;
+  --navy:#1c2753; --navy-ink:#f0f2f8; --navy-ink-70:rgba(240,242,248,.78);
+  --radius:999px; --container:1180px;
+  --ease:cubic-bezier(0.625,0.05,0,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Hanken Grotesk",-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--maroon);color:#fff}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.disp{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-0.015em;line-height:1.06}
+.t-hero{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:700}
+.t-display{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.t-lead{font-size:clamp(1.06rem,1.5vw,1.24rem);color:var(--ink-72);line-height:1.55}
+.t-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--maroon)}
+.t-source{font-size:.82rem;color:var(--ink-56);line-height:1.5}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:6px;transition:top .2s;text-decoration:none;font-weight:600}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:3px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.concept-note{background:var(--navy);color:var(--navy-ink-70);text-align:center;font-size:.8rem;padding:.45rem 1rem}
+.concept-note a{color:var(--navy-ink)}
+.nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,.92);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(33,26,23,.1)}
+.nav-inner{display:flex;align-items:center;gap:1.6rem;height:72px;max-width:var(--container);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.brand img{display:block;height:44px;width:auto}
+.nav-links{display:flex;gap:1.4rem;list-style:none}
+.nav-links>li{display:flex;align-items:center}
+.nav-links a{color:var(--ink-72);text-decoration:none;font-size:.94rem;font-weight:600;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
+.nav-links>li>a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--maroon)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius);text-decoration:none;font-weight:700;border:none;cursor:pointer;font-family:"Hanken Grotesk",sans-serif;transition:transform .18s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--maroon);color:#fff;padding:.7rem 1.5rem;font-size:.94rem}
+.btn-primary:hover{background:var(--maroon-deep)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:.5rem}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s var(--ease)}
+section{scroll-margin-top:88px}
+.pad{padding:5rem 0}
+.demo-note{display:inline-block;background:var(--mist);border-radius:8px;padding:.5rem .9rem;font-size:.8rem;color:var(--ink-56);margin-top:1.2rem}
+
+/* ---------- marketplace hero ---------- */
+.ahero{padding:3.6rem 0 2.6rem;text-align:center;background:linear-gradient(to bottom,rgba(101,15,19,.05),rgba(101,15,19,0) 70%)}
+.ahero h1{max-width:18ch;margin:1rem auto 0}
+.ahero .t-lead{max-width:36em;margin:1.2rem auto 0}
+
+/* ---------- toolbar + listing grid ---------- */
+.mk-toolbar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:2.2rem}
+.mk-chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.mk-chips button{font:inherit;font-size:.85rem;font-weight:600;color:var(--maroon);background:none;border:1px solid rgba(101,15,19,.35);border-radius:var(--radius);padding:.4rem 1rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mk-chips button:hover{background:rgba(101,15,19,.08)}
+.mk-chips button[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.mk-search{margin-left:auto;flex:1;min-width:220px;max-width:340px}
+.mk-search input{width:100%;padding:.7rem 1.1rem;font:inherit;font-size:.95rem;border:1.5px solid rgba(33,26,23,.22);border-radius:var(--radius);background:var(--surface);color:var(--ink)}
+.mk-search input:focus{border-color:var(--maroon);outline:2px solid var(--maroon);outline-offset:1px}
+.mk-count{font-size:.85rem;color:var(--ink-56);margin-top:1.1rem}
+.mk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;margin-top:1rem}
+.mk-card{background:var(--surface);border:1px solid rgba(33,26,23,.13);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.mk-card[hidden]{display:none}
+.mk-media{position:relative}
+.mk-media img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.mk-badge{position:absolute;left:12px;top:12px;background:var(--navy);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.32rem .75rem;border-radius:var(--radius)}
+.mk-body{padding:1.2rem 1.4rem 1.4rem;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
+.mk-meta{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
+.mk-cat{font-size:.78rem;font-weight:700;color:var(--maroon);letter-spacing:.08em;text-transform:uppercase}
+.mk-prov{font-size:.8rem;font-weight:600;color:var(--ink-56)}
+.mk-card h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.35rem}
+.mk-contact{font:inherit;font-size:.88rem;font-weight:700;color:var(--maroon);background:none;border:1.5px solid var(--maroon);border-radius:var(--radius);padding:.5rem 1.2rem;cursor:pointer;transition:background .2s,color .2s;margin-top:.2rem}
+.mk-contact:hover,.mk-contact[aria-expanded="true"]{background:var(--maroon);color:#fff}
+.mk-note{font-size:.84rem;color:var(--ink-56);background:var(--mist);border-radius:10px;padding:.7rem .9rem;line-height:1.5}
+.mk-empty{margin-top:1.6rem;background:var(--mist);border-radius:12px;padding:1.4rem 1.5rem;font-size:.95rem}
+.linklike{font:inherit;color:var(--maroon);background:none;border:none;text-decoration:underline;cursor:pointer;font-weight:600;padding:0}
+
+/* ---------- submit form + mock queue ---------- */
+.submit-cols{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;margin-top:2.4rem;align-items:start}
+.panel{background:var(--surface);border:1px solid rgba(33,26,23,.13);border-radius:16px;padding:1.8rem}
+.panel h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.2rem;margin-bottom:.35rem}
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.35rem}
+.field input,.field select,.field textarea{width:100%;padding:.72rem 1rem;font:inherit;font-size:.95rem;border:1.5px solid rgba(33,26,23,.22);border-radius:10px;background:var(--surface);color:var(--ink)}
+.field textarea{resize:vertical;min-height:110px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--maroon);outline:2px solid var(--maroon);outline-offset:1px}
+.field input:disabled{background:var(--mist);color:var(--ink-56);cursor:not-allowed}
+.hint{font-size:.8rem;color:var(--ink-56);margin-top:.35rem;line-height:1.5}
+.submit-result{margin-top:1.2rem;background:var(--mist);border-left:3px solid var(--maroon);border-radius:8px;padding:1rem 1.2rem;font-size:.92rem;line-height:1.55}
+.submit-result[hidden]{display:none}
+.queue-list{list-style:none;margin-top:1rem;display:flex;flex-direction:column;gap:.8rem}
+.queue-item{border:1px dashed rgba(33,26,23,.3);border-radius:12px;padding:.9rem 1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.queue-item b{font-size:.96rem}
+.queue-item .qcat{display:block;font-size:.8rem;color:var(--ink-56)}
+.qstatus{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--maroon);border:1.5px solid var(--maroon);border-radius:var(--radius);padding:.28rem .75rem;white-space:nowrap}
+.queue-empty{font-size:.88rem;color:var(--ink-56);border:1px dashed rgba(33,26,23,.3);border-radius:12px;padding:1rem 1.1rem;margin-top:1rem}
+
+/* ---------- navy band ---------- */
+.navy-band{background:var(--navy);color:var(--navy-ink)}
+.navy-band .t-eyebrow{color:#aebadf}
+.navy-band h2{color:#fff}
+.navy-band p{color:var(--navy-ink-70)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.4rem}
+.step{position:relative;padding:1.3rem 1.3rem 1.3rem;background:rgba(255,255,255,.05);border:1px solid rgba(240,242,248,.18);border-radius:14px}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--navy);font-weight:700;font-size:.9rem;margin-bottom:.7rem}
+.step h3{color:#fff;font-size:1.02rem;font-weight:700;font-family:"Hanken Grotesk",sans-serif;margin-bottom:.35rem}
+.step p{font-size:.87rem}
+.footer{background:var(--navy);color:var(--navy-ink-70);padding:3.5rem 0 2.5rem}
+.footer a{color:var(--navy-ink-70)}
+.footer a:hover{color:var(--navy-ink)}
+.footer-legal{max-width:var(--container);margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.8rem;color:rgba(240,242,248,.55)}
+.footer-legal a{color:rgba(240,242,248,.55)}
+.rv{opacity:1}
+.motion .rv{opacity:0;transform:translateY(24px)}
+.motion .rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+@media (max-width:960px){
+  .nav-links{position:absolute;top:72px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;padding:1.2rem 24px 2rem;border-bottom:1px solid rgba(33,26,23,.1);display:none;max-height:calc(100vh - 72px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links>li{display:block}
+  .nav-links>li>a{display:block;padding:.9rem 0;font-size:1.15rem;font-weight:700;color:var(--ink)}
+  .nav-toggle{display:block}
+  .nav-inner{gap:.9rem;padding:0 16px}
+  .brand img{height:36px}
+  .nav .btn-primary{padding:.6rem 1.05rem;font-size:.85rem}
+  .pad{padding:3.6rem 0}
+  .submit-cols{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .mk-grid{grid-template-columns:1fr}
+  .mk-toolbar{flex-direction:column;align-items:stretch}
+  .mk-search{margin-left:0;max-width:none}
+}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion .rv{opacity:1;transform:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<p class="concept-note">Website-redesign concept by Midnight Space, not affiliated with or endorsed by the Canadian Simmental Association · <a href="credits.html">Credits</a></p>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Canadian Simmental Association, home">
+      <img src="images/csa-logo.png" alt="Canadian Simmental Association" width="120" height="44">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="assistant.html">Assistant</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="marketplace.html" aria-current="page">Marketplace</a></li>
+        <li><a href="associations.html">Associations</a></li>
+        <li><a href="ycsa.html">YCSA</a></li>
+        <li><a href="videos.html">Videos</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="http://bmmi.cgenregistry.ca/csa/Animal_Search.aspx" target="_blank" rel="noopener">Herdbook search</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="ahero" aria-labelledby="mh">
+    <div class="wrap">
+      <p class="t-eyebrow rv">Member listings, international reach</p>
+      <h1 class="disp t-hero rv" id="mh">Canadian genetics, open to the world.</h1>
+      <p class="t-lead rv">Members submit listings through a short form. CSA staff approve each one before it goes live. International buyers browse everything without creating an account.</p>
+      <p class="demo-note rv">Demonstrates RFP item 2.4.3: member-submitted listings, staff approval, browsable without a login.</p>
+    </div>
+  </section>
+
+  <section class="pad" style="padding-top:1.5rem" aria-labelledby="browse-h">
+    <div class="wrap">
+      <p class="t-eyebrow rv">Browse without an account</p>
+      <h2 class="disp t-display rv" id="browse-h">Sample listings.</h2>
+      <p class="t-source rv" style="max-width:46em;margin-top:.8rem">Every card below is a representative sample built for this concept. No real animals, sellers, or prices are shown, and none exist behind these cards. In production, this grid holds real member listings that CSA staff have approved.</p>
+
+      <div class="mk-toolbar rv">
+        <div class="mk-chips" role="group" aria-label="Filter listings by category">
+          <button type="button" data-cat="All" aria-pressed="true">All</button>
+          <button type="button" data-cat="Bulls" aria-pressed="false">Bulls</button>
+          <button type="button" data-cat="Females" aria-pressed="false">Females</button>
+          <button type="button" data-cat="Pairs" aria-pressed="false">Pairs</button>
+        </div>
+        <div class="mk-search">
+          <label class="vh" for="mk-search">Search sample listings</label>
+          <input type="search" id="mk-search" autocomplete="off" placeholder="Search listings...">
+        </div>
+      </div>
+      <p class="mk-count" id="mk-count" aria-live="polite">Showing 4 of 4 sample listings</p>
+
+      <div class="mk-grid rv" id="mk-grid"></div>
+
+      <p class="mk-empty" id="mk-empty" hidden>No sample listings match your filters. <button type="button" class="linklike" id="mk-clear">Clear filters</button> to see all four.</p>
+
+      <p class="t-source rv" style="margin-top:1.6rem">Sample photos: Canadian Simmental Association and Wikimedia Commons contributors, see <a href="credits.html">credits</a>.</p>
+    </div>
+  </section>
+
+  <section class="pad" style="padding-top:0" aria-labelledby="submit-h">
+    <div class="wrap">
+      <p class="t-eyebrow rv">Member submissions</p>
+      <h2 class="disp t-display rv" id="submit-h">Submit a listing.</h2>
+      <p class="t-lead rv" style="max-width:38em;margin-top:.8rem">This is the member-facing half of the feature. Fill it in and submit to see the approval flow. It is a concept form: nothing is sent anywhere.</p>
+
+      <div class="submit-cols">
+        <form class="panel rv" id="lst-form" aria-labelledby="form-h">
+          <h3 id="form-h">Listing details</h3>
+          <p class="t-source" style="margin-bottom:1.2rem">Concept demo. This form does not submit to any server.</p>
+          <div class="field">
+            <label for="lst-title">Listing title</label>
+            <input type="text" id="lst-title" name="title" required maxlength="80" autocomplete="off" placeholder="For example: Yearling Simmental bull">
+          </div>
+          <div class="field">
+            <label for="lst-cat">Category</label>
+            <select id="lst-cat" name="category" required>
+              <option value="" selected>Choose a category</option>
+              <option value="Bulls">Bulls</option>
+              <option value="Females">Females</option>
+              <option value="Pairs">Pairs</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lst-desc">Description <span style="font-weight:400;color:var(--ink-56)">(optional)</span></label>
+            <textarea id="lst-desc" name="description" maxlength="600" placeholder="Age, pedigree notes, availability..."></textarea>
+          </div>
+          <div class="field">
+            <label for="lst-photos">Photos</label>
+            <input type="file" id="lst-photos" name="photos" disabled aria-describedby="photos-hint">
+            <p class="hint" id="photos-hint">Disabled in this concept. In production, members attach photos here and staff see them in the review queue before anything is published.</p>
+          </div>
+          <div class="field">
+            <label for="lst-email">Contact email</label>
+            <input type="email" id="lst-email" name="email" required autocomplete="off" aria-describedby="email-hint" placeholder="you@example.com">
+            <p class="hint" id="email-hint">In production this becomes the listing's contact route once approved. In this demo it goes nowhere.</p>
+          </div>
+          <button class="btn btn-primary" type="submit">Submit for staff review</button>
+          <p class="submit-result" id="submit-result" role="status" tabindex="-1" hidden>Nothing was sent: this is a concept form. In production, your listing would now enter the staff approval queue. CSA staff review it in the CMS, approve or decline it, and only approved listings ever appear publicly. A pending entry has been added to the mock queue on this page.</p>
+        </form>
+
+        <div class="panel rv" aria-labelledby="queue-h">
+          <h3 id="queue-h">Approval queue, mock</h3>
+          <p class="t-source">A simplified picture of what CSA staff would see in the CMS. Submit the demo form to add a pending item here. Items exist only in your browser.</p>
+          <p class="queue-empty" id="queue-empty">The mock queue is empty. Submitted listings appear here with a pending status.</p>
+          <ul class="queue-list" id="queue-list" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="navy-band pad" aria-labelledby="mod-h">
+    <div class="wrap">
+      <p class="t-eyebrow rv">Same approval queue as events</p>
+      <h2 class="disp t-display rv" id="mod-h">One moderation pattern, two features.</h2>
+      <p class="rv" style="max-width:44em;margin-top:1rem">The RFP asks for member-submitted marketplace listings and member-submitted events. This concept builds both on one pattern: one front-end form, one staff approval queue in the CMS, one publish action. Staff learn it once and use it for everything members send in, which matches the RFP's stated preference for a single consistent approach.</p>
+      <div class="steps">
+        <div class="step rv"><h3>Submit</h3><p>A member fills in the form on the site. Marketplace listings and events use the same submission pattern.</p></div>
+        <div class="step rv"><h3>Review</h3><p>The item lands in one queue in the CMS. Staff approve or decline it with a single action. Nothing skips this step.</p></div>
+        <div class="step rv"><h3>Publish</h3><p>Approved items go live. Declined items never show. Buyers anywhere in the world browse without an account.</p></div>
+      </div>
+      <p class="t-source rv" style="color:rgba(240,242,248,.6);margin-top:2rem">The Events page in this concept demonstrates the same queue from the events side: submitted events land in the identical staff review flow.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-legal">
+    <p>Canadian Simmental Association · #13, 4101 19th Street NE, Calgary AB T2E 7C4 · (403) 250-7979 · cansim@simmental.com</p>
+    <p>Concept by <a href="https://midnightspaceconsultancy.com">Midnight Space</a>, not affiliated with the CSA. <a href="credits.html">Credits</a></p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   International Marketplace concept. The four listings below are
+   REPRESENTATIVE SAMPLES built for this demo: generic titles,
+   sample province labels, no sellers, no prices. Photos are CSA
+   and Wikimedia Commons images credited on credits.html.
+   ============================================================ */
+const LISTINGS=[
+ {id:1,title:"Yearling Simmental bull",cat:"Bulls",prov:"Alberta",img:"images/mk-bull.jpg",alt:"Representative sample photo: Simmental bull standing in a grass field"},
+ {id:2,title:"Bred females at pasture",cat:"Females",prov:"Quebec",img:"images/mk-quebec.jpg",alt:"Representative sample photo: Simmental cattle grazing in a field"},
+ {id:3,title:"Cow-calf pairs",cat:"Pairs",prov:"Saskatchewan",img:"images/mk-pair.jpg",alt:"Representative sample photo: Simmental cow with her calf at pasture"},
+ {id:4,title:"Commercial females",cat:"Females",prov:"Manitoba",img:"images/csa-pasture.jpg",alt:"Representative sample photo: Simmental cattle on open pasture"}
+];
+const grid=document.getElementById('mk-grid');
+LISTINGS.forEach(l=>{
+  const art=document.createElement('article');
+  art.className='mk-card';
+  art.dataset.cat=l.cat;
+  art.dataset.text=(l.title+' '+l.cat+' '+l.prov).toLowerCase();
+  art.innerHTML=
+    '<div class="mk-media">'+
+      '<img src="'+l.img+'" alt="'+l.alt+'" loading="lazy">'+
+      '<span class="mk-badge">Representative sample listing</span>'+
+    '</div>'+
+    '<div class="mk-body">'+
+      '<p class="mk-meta"><span class="mk-cat">'+l.cat+'</span><span class="mk-prov">Sample: '+l.prov+'</span></p>'+
+      '<h3>'+l.title+'</h3>'+
+      '<button type="button" class="mk-contact" aria-expanded="false" aria-controls="cnote-'+l.id+'">Contact seller</button>'+
+      '<p class="mk-note" id="cnote-'+l.id+'" hidden>There is no seller behind this sample. In production, this button reveals the contact details the member provided on the approved listing: name, phone, and email, with no login required for the buyer.</p>'+
+    '</div>';
+  grid.appendChild(art);
+});
+grid.addEventListener('click',e=>{
+  const btn=e.target.closest('.mk-contact');
+  if(!btn)return;
+  const note=document.getElementById(btn.getAttribute('aria-controls'));
+  const open=note.hidden;
+  note.hidden=!open;
+  btn.setAttribute('aria-expanded',String(open));
+});
+
+/* ---------- filters ---------- */
+const chips=document.querySelectorAll('.mk-chips button');
+const searchIn=document.getElementById('mk-search');
+const countEl=document.getElementById('mk-count');
+const emptyEl=document.getElementById('mk-empty');
+let activeCat='All';
+function applyFilters(){
+  const q=searchIn.value.trim().toLowerCase();
+  let shown=0;
+  grid.querySelectorAll('.mk-card').forEach(card=>{
+    const okCat=activeCat==='All'||card.dataset.cat===activeCat;
+    const okQ=!q||card.dataset.text.indexOf(q)!==-1;
+    const show=okCat&&okQ;
+    card.hidden=!show;
+    if(show)shown++;
+  });
+  countEl.textContent='Showing '+shown+' of '+LISTINGS.length+' sample listings';
+  emptyEl.hidden=shown!==0;
+}
+chips.forEach(b=>b.addEventListener('click',()=>{
+  activeCat=b.dataset.cat;
+  chips.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+  applyFilters();
+}));
+searchIn.addEventListener('input',applyFilters);
+document.getElementById('mk-clear').addEventListener('click',()=>{
+  activeCat='All';
+  chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.cat==='All')));
+  searchIn.value='';
+  applyFilters();
+  searchIn.focus();
+});
+
+/* ---------- concept submit form + mock queue ---------- */
+const lform=document.getElementById('lst-form');
+const resultEl=document.getElementById('submit-result');
+const queueList=document.getElementById('queue-list');
+const queueEmpty=document.getElementById('queue-empty');
+lform.addEventListener('submit',e=>{
+  e.preventDefault();
+  const title=document.getElementById('lst-title').value.trim()||'Untitled listing';
+  const cat=document.getElementById('lst-cat').value||'Uncategorized';
+  const li=document.createElement('li');
+  li.className='queue-item';
+  const info=document.createElement('div');
+  const b=document.createElement('b');
+  b.textContent=title;
+  const meta=document.createElement('span');
+  meta.className='qcat';
+  meta.textContent=cat+' · submitted just now, in this browser only';
+  info.appendChild(b);
+  info.appendChild(meta);
+  const status=document.createElement('span');
+  status.className='qstatus';
+  status.textContent='Pending staff review';
+  li.appendChild(info);
+  li.appendChild(status);
+  queueList.prepend(li);
+  queueEmpty.hidden=true;
+  resultEl.hidden=false;
+  resultEl.focus();
+  lform.reset();
+});
+
+/* nav + reveals */
+const toggle=document.querySelector('.nav-toggle'),links=document.getElementById('nav-links');
+toggle.addEventListener('click',()=>{const o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(o));});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('motion');
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.rv').forEach((el,i)=>{io.observe(el);});
+  setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');}),400);
+}
+</script>
+</body>
+</html>

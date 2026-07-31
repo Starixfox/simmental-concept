@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Assistant — Canadian Simmental Association Concept</title>
+<meta name="description" content="A working preview of a site-scoped AI assistant for simmental.com: answers only from site content, cites its source, declines anything else. Unaffiliated concept by Midnight Space.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L18 10 L24 7 L21 13 L29 14 L22 18 L26 25 L18 21 L16 29 L14 21 L6 25 L10 18 L3 14 L11 13 L8 7 L14 10 Z' fill='%23650f13'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#211a17; --ink-72:rgba(33,26,23,.76); --ink-56:rgba(33,26,23,.64);
+  --paper:#faf9f6; --mist:#f2ede6; --surface:#ffffff;
+  --maroon:#650f13; --maroon-deep:#4c0b0e; --red:#b72025;
+  --navy:#1c2753; --navy-ink:#f0f2f8; --navy-ink-70:rgba(240,242,248,.78);
+  --radius:999px; --container:1180px;
+  --ease:cubic-bezier(0.625,0.05,0,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Hanken Grotesk",-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--maroon);color:#fff}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+.disp{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-0.015em;line-height:1.06}
+.t-hero{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:700}
+.t-display{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.t-lead{font-size:clamp(1.06rem,1.5vw,1.24rem);color:var(--ink-72);line-height:1.55}
+.t-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--maroon)}
+.t-source{font-size:.82rem;color:var(--ink-56);line-height:1.5}
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:6px;transition:top .2s;text-decoration:none;font-weight:600}
+.skip-link:focus{top:1rem}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:3px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.concept-note{background:var(--navy);color:var(--navy-ink-70);text-align:center;font-size:.8rem;padding:.45rem 1rem}
+.concept-note a{color:var(--navy-ink)}
+.nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,.92);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(33,26,23,.1)}
+.nav-inner{display:flex;align-items:center;gap:1.6rem;height:72px;max-width:var(--container);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.brand img{display:block;height:44px;width:auto}
+.nav-links{display:flex;gap:1.4rem;list-style:none}
+.nav-links>li{display:flex;align-items:center}
+.nav-links a{color:var(--ink-72);text-decoration:none;font-size:.94rem;font-weight:600;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
+.nav-links>li>a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--maroon)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius);text-decoration:none;font-weight:700;border:none;cursor:pointer;font-family:"Hanken Grotesk",sans-serif;transition:transform .18s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--maroon);color:#fff;padding:.7rem 1.5rem;font-size:.94rem}
+.btn-primary:hover{background:var(--maroon-deep)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:.5rem}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.3s var(--ease)}
+section{scroll-margin-top:88px}
+.pad{padding:5rem 0}
+.demo-note{display:inline-block;background:var(--mist);border-radius:8px;padding:.5rem .9rem;font-size:.8rem;color:var(--ink-56);margin-top:1.2rem}
+
+/* ---------- assistant hero ---------- */
+.ahero{padding:3.6rem 0 2.6rem;text-align:center;background:linear-gradient(to bottom,rgba(101,15,19,.05),rgba(101,15,19,0) 70%)}
+.ahero h1{max-width:18ch;margin:1rem auto 0}
+.ahero .t-lead{max-width:36em;margin:1.2rem auto 0}
+
+/* ---------- chat ---------- */
+.chat-shell{max-width:760px;margin:0 auto;padding:0 24px}
+.chat{background:var(--surface);border:1px solid rgba(33,26,23,.14);border-radius:18px;box-shadow:0 8px 30px rgba(33,26,23,.07);overflow:hidden;display:flex;flex-direction:column}
+.chat-head{display:flex;align-items:center;gap:.7rem;padding:.9rem 1.3rem;border-bottom:1px solid rgba(33,26,23,.1);background:var(--paper)}
+.chat-head .dot{width:10px;height:10px;border-radius:50%;background:#2e7d32}
+.chat-head b{font-size:.95rem}
+.chat-head span{font-size:.8rem;color:var(--ink-56)}
+.chat-log{padding:1.4rem;display:flex;flex-direction:column;gap:.9rem;min-height:320px;max-height:52vh;overflow-y:auto}
+.msg{max-width:85%;padding:.85rem 1.1rem;border-radius:14px;font-size:.95rem;line-height:1.55}
+.msg.q{background:var(--mist);align-self:flex-end;border-bottom-right-radius:4px}
+.msg.a{background:var(--navy);color:var(--navy-ink);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.a a{color:#c9d4f5}
+.msg.a .src{display:block;margin-top:.6rem;font-size:.78rem;color:#aebadf}
+.msg.a .src a{color:#c9d4f5}
+.msg.a.decline{background:var(--mist);color:var(--ink);border-left:3px solid var(--red)}
+.msg.a.decline .src{color:var(--ink-56)}
+.msg.a.decline a{color:var(--maroon)}
+.typing{display:inline-flex;gap:5px;padding:1rem 1.2rem;background:var(--navy);border-radius:14px;border-bottom-left-radius:4px;align-self:flex-start}
+.typing i{width:7px;height:7px;border-radius:50%;background:#aebadf;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tp{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.chat-form{display:flex;gap:.6rem;padding:1rem 1.3rem;border-top:1px solid rgba(33,26,23,.1);background:var(--paper)}
+.chat-form input{flex:1;min-width:0;padding:.85rem 1.1rem;font:inherit;font-size:.96rem;border:1.5px solid rgba(33,26,23,.22);border-radius:var(--radius);background:var(--surface)}
+.chat-form input:focus{border-color:var(--maroon);outline:2px solid var(--maroon);outline-offset:1px}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin:1.2rem auto 0;max-width:760px;padding:0 24px}
+.chips button{font:inherit;font-size:.8rem;font-weight:600;color:var(--maroon);background:none;border:1px solid rgba(101,15,19,.35);border-radius:var(--radius);padding:.32rem .8rem;cursor:pointer;transition:all .2s}
+.chips button:hover{background:var(--maroon);color:#fff}
+
+/* ---------- explainer ---------- */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.col{background:var(--surface);border:1px solid rgba(33,26,23,.13);border-radius:14px;padding:1.5rem}
+.col h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.2rem;margin-bottom:.5rem}
+.col p{font-size:.93rem;color:var(--ink-72)}
+.navy-band{background:var(--navy);color:var(--navy-ink)}
+.navy-band .t-eyebrow{color:#aebadf}
+.navy-band h2{color:#fff}
+.navy-band p{color:var(--navy-ink-70)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:2.4rem}
+.step{position:relative;padding:1.3rem 1.3rem 1.3rem;background:rgba(255,255,255,.05);border:1px solid rgba(240,242,248,.18);border-radius:14px}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--navy);font-weight:700;font-size:.9rem;margin-bottom:.7rem}
+.step h3{color:#fff;font-size:1.02rem;font-weight:700;font-family:"Hanken Grotesk",sans-serif;margin-bottom:.35rem}
+.step p{font-size:.87rem}
+.footer{background:var(--navy);color:var(--navy-ink-70);padding:3.5rem 0 2.5rem}
+.footer a{color:var(--navy-ink-70)}
+.footer a:hover{color:var(--navy-ink)}
+.footer-legal{max-width:var(--container);margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.8rem;color:rgba(240,242,248,.55)}
+.footer-legal a{color:rgba(240,242,248,.55)}
+.rv{opacity:1}
+.motion .rv{opacity:0;transform:translateY(24px)}
+.motion .rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+@media (max-width:960px){
+  .nav-links{position:absolute;top:72px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;padding:1.2rem 24px 2rem;border-bottom:1px solid rgba(33,26,23,.1);display:none;max-height:calc(100vh - 72px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links>li{display:block}
+  .nav-links>li>a{display:block;padding:.9rem 0;font-size:1.15rem;font-weight:700;color:var(--ink)}
+  .nav-toggle{display:block}
+  .nav-inner{gap:.9rem;padding:0 16px}
+  .brand img{height:36px}
+  .nav .btn-primary{padding:.6rem 1.05rem;font-size:.85rem}
+  .pad{padding:3.6rem 0}
+  .cols{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.chat-form{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion .rv{opacity:1;transform:none}*{transition-duration:.01ms!important}.typing i{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<p class="concept-note">Website-redesign concept by Midnight Space, not affiliated with or endorsed by the Canadian Simmental Association · <a href="credits.html">Credits</a></p>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Canadian Simmental Association, home">
+      <img src="images/csa-logo.png" alt="Canadian Simmental Association" width="120" height="44">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="assistant.html" aria-current="page">Assistant</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="associations.html">Associations</a></li>
+        <li><a href="ycsa.html">YCSA</a></li>
+        <li><a href="videos.html">Videos</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="http://bmmi.cgenregistry.ca/csa/Animal_Search.aspx" target="_blank" rel="noopener">Herdbook search</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="ahero" aria-labelledby="ah">
+    <div class="wrap">
+      <p class="t-eyebrow rv">The RFP's marquee feature, working</p>
+      <h1 class="disp t-hero rv" id="ah">Ask about the CSA. Get the site's answer.</h1>
+      <p class="t-lead rv">This assistant knows only what is published on the CSA's website. It cites the page it answers from, and when a question falls outside the site, it says so and points you to CSA staff instead of guessing.</p>
+    </div>
+  </section>
+
+  <div class="chat-shell rv">
+    <div class="chat">
+      <div class="chat-head"><span class="dot" aria-hidden="true"></span><b>CSA Site Assistant</b><span>· scoped to site content only</span></div>
+      <div class="chat-log" id="log" aria-live="polite" aria-label="Conversation"></div>
+      <form class="chat-form" id="ask-form">
+        <label class="vh" for="ask">Ask a question about the CSA website</label>
+        <input type="text" id="ask" autocomplete="off" placeholder="Ask about registration, events, YCSA, contacts...">
+        <button class="btn btn-primary" type="submit">Ask</button>
+      </form>
+    </div>
+  </div>
+  <div class="chips" role="group" aria-label="Example questions">
+    <button data-q="How do I register a calf?">How do I register a calf?</button>
+    <button data-q="What is Total Herd Enrollment?">What is THE?</button>
+    <button data-q="When is the YCSA National Classic?">National Classic dates</button>
+    <button data-q="How much does YCSA membership cost?">YCSA membership cost</button>
+    <button data-q="Who do I contact in Saskatchewan?">Saskatchewan contact</button>
+    <button data-q="What's a good recipe for beef stew?">Try an off-topic question</button>
+  </div>
+  <p class="t-source" style="text-align:center;max-width:46em;margin:1.4rem auto 0;padding:0 24px">This preview runs entirely in your browser on an index built from the CSA's real published content. No data leaves the page. In production the same index feeds an AI model that writes the final answer, with identical rules.</p>
+
+  <section class="pad" aria-labelledby="why-h">
+    <div class="wrap">
+      <p class="t-eyebrow rv">Why this design</p>
+      <h2 class="disp t-display rv" id="why-h" style="max-width:20ch">Scoped. Synced. Honest.</h2>
+      <div class="cols" style="margin-top:2.4rem">
+        <div class="col rv"><h3>Scoped to the site</h3><p>The assistant retrieves from an index built only from published site pages. It cannot pull answers from the open internet, so it cannot contradict the CSA or invent policy.</p></div>
+        <div class="col rv"><h3>Synced with the CMS</h3><p>When staff publish or edit a page, the index rebuilds automatically. No manual retraining, no second system to remember. The RFP asks for exactly this, and it is how we would build it.</p></div>
+        <div class="col rv"><h3>Honest at the edges</h3><p>Questions the site cannot answer get a clear decline and a handoff to CSA staff with real contact details. Try the off-topic example above and watch it refuse politely.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="navy-band pad" aria-labelledby="how-h">
+    <div class="wrap">
+      <p class="t-eyebrow rv">In the production build</p>
+      <h2 class="disp t-display rv" id="how-h">How the real one works.</h2>
+      <div class="steps">
+        <div class="step rv"><h3>Index</h3><p>Every published page is split into passages and embedded into a search index, on publish, automatically.</p></div>
+        <div class="step rv"><h3>Retrieve</h3><p>A visitor's question finds the most relevant passages from the index. Nothing else is eligible.</p></div>
+        <div class="step rv"><h3>Answer</h3><p>An AI model writes a short answer using only those passages, and links the page it came from.</p></div>
+        <div class="step rv"><h3>Decline</h3><p>If retrieval finds nothing relevant, the assistant says so and hands off to CSA staff. It never guesses.</p></div>
+      </div>
+      <p class="t-source rv" style="color:rgba(240,242,248,.6);margin-top:2rem">Costs are itemized transparently in our proposal: the chatbot is priced separately from the core rebuild, with its small annual usage cost stated up front, per the RFP's pricing format.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-legal">
+    <p>Canadian Simmental Association · #13, 4101 19th Street NE, Calgary AB T2E 7C4 · (403) 250-7979 · cansim@simmental.com</p>
+    <p>Concept by <a href="https://midnightspaceconsultancy.com">Midnight Space</a>, not affiliated with the CSA. <a href="credits.html">Credits</a></p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Site-scoped retrieval demo. The knowledge base below is built
+   from REAL content on simmental.com (harvested July 2026).
+   Deterministic keyword retrieval; production swaps in embedding
+   retrieval + an LLM with the same scoping rules.
+   ============================================================ */
+const KB=[
+ {p:"Registry and Forms",u:"https://www.simmental.com/registry.html",k:"the total herd enrollment enroll enrol females annual fee cow option",
+  t:"CSA members have two options for processing registry work. Under Total Herd Enrollment (THE), you enroll all active registered females in your herd for a single fee per cow, annually. Yearly enrollment covers registration of a single calf or twins, transfer of an enrolled female, first transfer of a calf born to an enrolled female, embryo transplant calves, and in-herd performance reports. THE data drives the EPDs for the Canadian Simmental breed."},
+ {p:"Registry and Forms",u:"https://www.simmental.com/registry.html",k:"register registration calf animal transfer non-the individual papers weaning yearling",
+  t:"To register animals, members either use Total Herd Enrollment (THE) or the Registration option: individual animal registration and transfer on an as-needed basis. Under the Registration option, weights are not adjusted, but day-of-age for weaning and yearling weights is printed on registration papers. Registration forms and instructions (paper and online, English and French) are on the Registry and Forms page."},
+ {p:"Registry and Forms",u:"https://www.simmental.com/registry.html",k:"fee fees cost price schedule pricing",
+  t:"The CSA publishes its current fees in the CSA Fee Schedule (May 2026), available as a PDF on the Registry and Forms page. Rather than quote figures that may change, the assistant links you straight to the schedule."},
+ {p:"Registry and Forms",u:"https://www.simmental.com/registry.html",k:"dna hair blood tsu tissue sample test genomic requirements",
+  t:"DNA requirements and online instructions are published on the Registry and Forms page, with guides for hair collection, blood collection, and TSU tissue sample applicators, plus a genetic test results key."},
+ {p:"Registry and Forms",u:"https://www.simmental.com/registry.html",k:"membership join member application apply french online login",
+  t:"To join the CSA, complete the Application for Membership (available in English and French on the site) and submit it to the office. Members can also register for online access at OnlineSimmental.com to process work electronically. The How to Become an Online Member guide walks through it."},
+ {p:"Herdbook",u:"http://bmmi.cgenregistry.ca/csa/Animal_Search.aspx",k:"herdbook search pedigree epd epds animal lookup bull dam sire",
+  t:"The CSA herdbook is searchable online: animal search, pedigrees, and EPDs live in the CSA's registry system. Use the Herdbook search link in the site header. The CSA's Expected Progeny Difference (EPD) system covers traits like calving ease, birth weight, weaning and yearling growth, and maternal traits including milk."},
+ {p:"History",u:"https://www.simmental.com/history.html",k:"history parisien 1967 1969 formed founded origin simme valley switzerland fleckvieh pie rouge",
+  t:"Parisien, the first Simmental bull brought into Canada, was imported in 1967, and by 1969 the Canadian Simmental Association was incorporated. The breed traces to the Simme Valley of Switzerland; in Germany and Austria it is known as Fleckvieh, and in France as Pie Rouge."},
+ {p:"History",u:"https://www.simmental.com/history.html",k:"breed characteristics colour color docile mothering muscling carcass milk beef europe",
+  t:"Simmental colour varies from gold to red with white, with a white head and often a white band over the shoulders. The breed is noted for docility, exceptional mothering traits, heavy muscling, and strong milk and beef production. The CSA's site notes roughly 35 million head of Simmental in Europe."},
+ {p:"Contact",u:"https://www.simmental.com/contact.html",k:"contact office phone email address calgary fax toll free staff reach",
+  t:"The CSA office is at #13, 4101 19th Street NE, Calgary, Alberta T2E 7C4. Phone (403) 250-7979, fax (403) 250-5121, toll free 1-866-860-6051, email cansim@simmental.com."},
+ {p:"Provincial Contacts",u:"https://www.simmental.com/provincial-contacts.html",k:"provincial association associations province bc alberta saskatchewan manitoba ontario quebec maritime contacts",
+  t:"Seven provincial associations serve members regionally: British Columbia, Alberta (albertasimmental.com), Saskatchewan (sasksimmental.com), Manitoba (mbsimmental.com), Ontario (ontariosimmentalassociation.com), Quebec, and the Maritime Simmental Association (maritimesimmentalassociation.com). Full officer contacts are on the Provincial Contacts page, and each association has its own section in this concept."},
+ {p:"Provincial Contacts",u:"https://www.simmental.com/provincial-contacts.html",k:"saskatchewan sask sk moose jaw barnett mccormack",
+  t:"The Saskatchewan Simmental Association is led by president Blaine Barnett of Moose Jaw, with secretary-treasurer Carolyn McCormack (sasksimmental@yourlink.ca). More at sasksimmental.com."},
+ {p:"YCSA",u:"https://www.simmental.com/yscaaboutus.html",k:"ycsa youth junior young membership join cost fee age 25 activity",
+  t:"The Young Canadian Simmental Association is open to everyone 25 or younger by January 1, whether or not you own registered Simmental cattle. Membership is $25.00 plus taxes, with a $10 yearly activity fee."},
+ {p:"YCSA Events",u:"https://www.simmental.com/ycsaevents.html",k:"national classic ycsa windsor july 2026 show when where junior",
+  t:"The 2026 YCSA National Classic runs July 22 to 26, 2026 in Windsor, Nova Scotia, with the YCSA AGM on Friday July 24. Contact coordinator Rae-Lee Erickson at ycsacoordinator@simmental.com or (587) 223-2331."},
+ {p:"YCSA Events",u:"https://www.simmental.com/ycsaevents.html",k:"team conference leadership saskatoon may youth 14",
+  t:"The YCSA TEAM Conference (Together Everyone Achieves More) is a two-day leadership conference for youth aged 14 to 25, held May 1 to 3, 2026 in Saskatoon, SK. You do not need to be a YCSA member to attend."},
+ {p:"Scholarships",u:"https://www.simmental.com/ycsascholarships.html",k:"scholarship scholarships bursary dixon vance foundation deadline apply student",
+  t:"Three scholarships are administered with the Friends of Canadian Simmental Foundation: the FCSF Scholarship, the Dr. Allan A. Dixon Memorial Scholarship, and the Trevor Vance Memorial Scholarship. The 2026 application deadline is September 30. Details at simmentalfoundation.com."},
+ {p:"Events",u:"events.html",k:"events calendar shows sales agm convention 2026 upcoming agribition farmfair",
+  t:"The 2026 calendar lists more than 45 events, including the CSA Convention July 23 to 26 in the Annapolis Valley NS, Farmfair International November 5 to 8 in Edmonton, and Canadian Western Agribition with the National Simmental Show November 23 to 28 in Regina. Browse them all on this concept's Events page."},
+ {p:"Marketplace",u:"marketplace.html",k:"marketplace international sell buy listing advertise cattle genetics export buyers",
+  t:"The concept's International Marketplace lets CSA members submit cattle and genetics listings through a front-end form. Staff approve each listing before it goes live, and international buyers can browse without a login. See the Marketplace page for the working pattern."},
+ {p:"Videos",u:"videos.html",k:"video videos youtube watch library legacy media epd tutorial",
+  t:"The CSA's videos live on YouTube and are organized in this concept's Video Library: association films, research and genetics explainers like the EPD tutorial, and the Legacy Media interview series."},
+ {p:"Simmental Country",u:"http://www.simmentalcountry.com/",k:"magazine simmental country subscribe read advertise publication",
+  t:"Simmental Country is the CSA's magazine, with issues readable online at simmentalcountry.com. The CSA also distributes regular e-newsletters; archives are on the site."},
+ {p:"Foundation",u:"http://www.simmentalfoundation.com/",k:"foundation friends fcsf donate donation fundraising auction grant",
+  t:"The Friends of Canadian Simmental Foundation supports the breed and its community, administering scholarships and running an annual fundraising auction (July 25, 2026, Annapolis Valley NS). More at simmentalfoundation.com."},
+ {p:"Convention",u:"https://www.simmental.com/",k:"convention agm annual general meeting banquet annapolis 2026 accommodations hotel camping",
+  t:"The 2026 CSA AGM and Convention runs July 23 to 26, 2026 in the Annapolis Valley, NS, with the CSA and FCSF AGMs, banquet, and FCSF fundraising auction on July 25. Host hotel: Old Orchard Inn, Greenwich NS (902-542-5751, group code 2607CANSIM)."}
+];
+const STOP=new Set("a an and are as at be but by can could de do does for from get has have how i in is it its la may me my of on or que should so tell that the their them there they this to was we what when where which who why will with you your".split(" "));
+const SYN={reg:"register",registering:"register",registered:"register",registration:"register",enrol:"enroll",enrolment:"enroll",enrollment:"enroll",price:"fee",prices:"fee",cost:"fee",costs:"fee",pricing:"fee",dollars:"fee",join:"membership",joining:"membership",signup:"membership",subscribe:"membership",kids:"youth",kid:"youth",juniors:"junior",calves:"calf",cows:"cow",bulls:"bull",selling:"sell",buying:"buy",purchase:"buy",epds:"epd",sask:"saskatchewan"};
+const norm=w=>{w=w.toLowerCase().replace(/[^a-z0-9]/g,'');return SYN[w]||w};
+function score(q,c){
+  const terms=[...new Set(q.split(/\s+/).map(norm).filter(w=>w&&!STOP.has(w)))];
+  if(!terms.length)return {s:0,terms};
+  const kw=new Set(c.k.split(/\s+/).map(norm));
+  const txt=c.t.toLowerCase();
+  let s=0;
+  for(const t of terms){
+    if(kw.has(t))s+=3;
+    else if(txt.includes(t))s+=1;
+  }
+  return {s,terms};
+}
+function answer(q){
+  const ranked=KB.map(c=>({c,r:score(q,c)})).sort((a,b)=>b.r.s-a.r.s);
+  const best=ranked[0];
+  const strong=best&&best.r.s>=4;
+  const ok=best&&best.r.s>=3&&best.r.terms.length<=2;
+  if(strong||ok){
+    return {decline:false,text:best.c.t,page:best.c.p,url:best.c.u};
+  }
+  return {decline:true,
+    text:"That looks like it goes beyond what the CSA website covers, so I won't guess. For help with this, contact the CSA office directly: (403) 250-7979, toll free 1-866-860-6051, or cansim@simmental.com.",
+    page:"Contact",url:"https://www.simmental.com/contact.html"};
+}
+const log=document.getElementById('log');
+const form=document.getElementById('ask-form');
+const input=document.getElementById('ask');
+function add(cls,html){
+  const p=document.createElement('p');
+  p.className='msg '+cls;p.innerHTML=html;
+  log.appendChild(p);log.scrollTop=log.scrollHeight;
+  return p;
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+let busy=false;
+function ask(q){
+  if(busy||!q.trim())return;
+  busy=true;
+  add('q',esc(q));
+  const t=document.createElement('span');
+  t.className='typing';t.innerHTML='<i></i><i></i><i></i>';
+  log.appendChild(t);log.scrollTop=log.scrollHeight;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(()=>{
+    t.remove();
+    const a=answer(q);
+    const srcLabel=a.decline?'Out of scope for this site':'Source: '+esc(a.page);
+    const link=a.url.startsWith('http')?' · <a href="'+a.url+'" target="_blank" rel="noopener">view page</a>':' · <a href="'+a.url+'">view page</a>';
+    add('a'+(a.decline?' decline':''),esc(a.text)+'<span class="src">'+srcLabel+link+'</span>');
+    busy=false;
+  },reduced?60:700+Math.random()*500);
+}
+form.addEventListener('submit',e=>{e.preventDefault();const q=input.value;input.value='';ask(q);});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
+add('a',"Hi, I'm the CSA site assistant concept. Ask me anything that this website covers: registration, events, YCSA, scholarships, contacts. If it's not on the site, I'll say so instead of guessing.<span class=\"src\">A working preview, running on real simmental.com content</span>");
+const urlQ=new URLSearchParams(location.search).get('q');
+if(urlQ)setTimeout(()=>ask(urlQ),400);
+/* nav + reveals */
+const toggle=document.querySelector('.nav-toggle'),links=document.getElementById('nav-links');
+toggle.addEventListener('click',()=>{const o=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(o));});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('motion');
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.rv').forEach((el,i)=>{io.observe(el);});
+  setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');}),400);
+}
+</script>
+</body>
+</html>
